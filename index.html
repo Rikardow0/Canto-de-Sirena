@@ -293,8 +293,8 @@
        ========================================================================= */
     .segmented-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
       padding: 4px;
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
@@ -304,16 +304,18 @@
 
     .tab-btn {
       min-height: 44px;
-      padding: 8px 14px;
+      padding: 8px 8px;
       border-radius: 10px;
-      font-size: 0.875rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--text-secondary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
     }
 
@@ -328,6 +330,66 @@
 
     .tab-panel[hidden] {
       display: none;
+    }
+
+    .video-endpoint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .video-endpoint-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .video-endpoint-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .video-endpoint-url {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .selected-video-summary {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #dbeafe;
+      font-size: 0.825rem;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .video-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .video-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
     }
 
     .dropzone {
@@ -1526,10 +1588,13 @@
 
         <div class="segmented-tabs" role="tablist" aria-label="Origen del documento">
           <button type="button" id="tabUploadBtn" class="tab-btn" role="tab" aria-selected="true" aria-controls="panelUpload">
-            Subir archivo
+            Archivo
           </button>
           <button type="button" id="tabPasteBtn" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelPaste">
             Pegar texto
+          </button>
+          <button type="button" id="tabVideoBtn" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelVideo">
+            Video
           </button>
         </div>
 
@@ -1566,6 +1631,60 @@
               <span id="pasteWordPreview" class="section-meta tabular-nums">0 palabras</span>
               <button type="submit" id="createFromPasteBtn" class="primary-btn">
                 Crear nota de voz
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="panelVideo" class="tab-panel" role="tabpanel" aria-labelledby="tabVideoBtn" hidden>
+          <div class="video-endpoint-bar">
+            <div class="video-endpoint-info">
+              <span class="video-endpoint-label">Servidor Python (Whisper)</span>
+              <span id="videoEndpointPreview" class="video-endpoint-url tabular-nums">http://localhost:8000</span>
+            </div>
+            <button type="button" id="configurePythonBtn" class="secondary-btn">
+              Configurar
+            </button>
+          </div>
+
+          <form id="videoForm" novalidate>
+            <div id="videoDropzone" class="dropzone">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="15" height="16" rx="2.5" />
+                  <path d="m17 10 5-3v10l-5-3Z" />
+                </svg>
+              </div>
+              <p class="dropzone-title">Sube un video para transcribir con Python</p>
+              <p class="dropzone-subtitle">Compatible con .mp4, .mov, .mkv, .webm o audio. Al transcribirse se guarda directo como nota de voz.</p>
+              <input type="file" id="videoFileInput" class="sr-only" accept="video/*,audio/*,.mp4,.mov,.mkv,.webm,.avi,.m4v,.mp3,.wav,.m4a,.ogg,.flac" />
+              <button type="button" id="selectVideoBtn" class="secondary-btn">
+                Elegir video o audio
+              </button>
+              <div id="selectedVideoSummary" class="selected-video-summary" hidden></div>
+            </div>
+
+            <div class="video-form-row">
+              <div class="field-group">
+                <label for="videoTitleInput" class="field-label">Título (opcional)</label>
+                <input type="text" id="videoTitleInput" class="text-input" placeholder="Ej. Clase grabada" maxlength="120" />
+              </div>
+              <div class="field-group">
+                <label for="videoLangSelect" class="field-label">Idioma hablado</label>
+                <select id="videoLangSelect" class="select-input">
+                  <option value="es">Español (es)</option>
+                  <option value="auto">Auto-detectar</option>
+                  <option value="en">Inglés (en)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="video-actions-row">
+              <button type="button" id="cancelVideoBtn" class="secondary-btn" hidden>
+                Cancelar
+              </button>
+              <button type="submit" id="transcribeVideoBtn" class="primary-btn" disabled>
+                Transcribir y crear nota
               </button>
             </div>
           </form>
@@ -1681,6 +1800,37 @@
               <option value="fable">Fable</option>
             </select>
           </div>
+        </div>
+      </div>
+
+      <!-- Configuración de Transcripción de Videos con Python -->
+      <div id="pythonSettingsSection" class="settings-section">
+        <h3 class="settings-heading">Transcripción de videos (Python)</h3>
+        <p class="settings-desc">Conecta el servidor incluido en <code>python-transcriber/server.py</code> (FastAPI + Whisper) para transcribir videos desde GitHub Pages o local.</p>
+
+        <div class="field-group">
+          <label for="pythonUrlInput" class="field-label">URL del servidor Python</label>
+          <input type="url" id="pythonUrlInput" class="text-input" placeholder="http://localhost:8000 o https://tu-servidor.com" />
+        </div>
+
+        <div class="field-group">
+          <label for="pythonTokenInput" class="field-label">Token de acceso opcional (TRANSCRIBER_TOKEN)</label>
+          <div class="input-with-action">
+            <input type="password" id="pythonTokenInput" class="text-input" placeholder="Opcional si tu servidor usa token" autocomplete="off" />
+            <button type="button" id="togglePythonTokenBtn" class="secondary-btn" aria-label="Mostrar u ocultar token de Python">
+              Ver
+            </button>
+          </div>
+        </div>
+
+        <div class="video-actions-row" style="justify-content:flex-start;">
+          <button type="button" id="testPythonConnBtn" class="secondary-btn">
+            Probar conexión
+          </button>
+        </div>
+
+        <div id="pythonTestAlert" class="inline-alert" role="status" hidden>
+          <div id="pythonTestAlertText" class="alert-body"></div>
         </div>
       </div>
 
@@ -1833,6 +1983,10 @@
 
         processPastedText(rawText, customTitle) {
           return this.buildDocumentPayload(rawText, customTitle, 'paste');
+        },
+
+        processTranscribedVideo(rawText, customTitle) {
+          return this.buildDocumentPayload(rawText, customTitle, 'video');
         },
 
         sanitizeText(rawText) {
@@ -2034,6 +2188,141 @@
             reader.onerror = () => reject(new Error('Error al leer el archivo .docx.'));
             reader.readAsArrayBuffer(file);
           });
+        },
+      };
+
+      /**
+       * Extensión de Capa 1 — Cliente de Transcripción de Videos (VideoTranscriber)
+       * Conecta Cantos de Sirena con python-transcriber/server.py (FastAPI + Whisper)
+       */
+      const VideoTranscriber = {
+        ALLOWED_EXTENSIONS: ['.mp4', '.mov', '.mkv', '.webm', '.avi', '.m4v', '.mp3', '.wav', '.m4a', '.ogg', '.flac'],
+
+        normalizeBaseUrl(rawUrl) {
+          const trimmed = (rawUrl || '').trim().replace(/\/+$/, '');
+          if (!trimmed) {
+            throw new Error('Configura primero la URL del servidor Python en Ajustes.');
+          }
+          let parsed;
+          try {
+            parsed = new URL(trimmed);
+          } catch (_err) {
+            throw new Error('La URL del servidor Python no es válida. Ejemplo: http://localhost:8000');
+          }
+          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+            throw new Error('La URL del servidor Python debe comenzar con http:// o https://.');
+          }
+          return parsed.toString().replace(/\/+$/, '');
+        },
+
+        validateMediaFile(file) {
+          if (!file) {
+            throw new Error('Selecciona primero un archivo de video o audio.');
+          }
+          const lower = (file.name || '').toLowerCase();
+          const hasValidExt = this.ALLOWED_EXTENSIONS.some((ext) => lower.endsWith(ext));
+          const hasValidMime = Boolean(file.type && (file.type.startsWith('video/') || file.type.startsWith('audio/')));
+          if (!hasValidExt && !hasValidMime) {
+            throw new Error('Formato no compatible. Sube un video (.mp4, .mov, .mkv, .webm) o audio (.mp3, .wav, .m4a).');
+          }
+          if (typeof file.size === 'number' && file.size === 0) {
+            throw new Error('El archivo seleccionado está vacío.');
+          }
+        },
+
+        _buildHeaders(token) {
+          const headers = {};
+          const cleanToken = (token || '').trim();
+          if (cleanToken) {
+            headers.Authorization = `Bearer ${cleanToken}`;
+          }
+          return headers;
+        },
+
+        async checkHealth(baseUrl, token = '', fetchImpl = fetch) {
+          const normalized = this.normalizeBaseUrl(baseUrl);
+          let response;
+          try {
+            response = await fetchImpl(`${normalized}/health`, {
+              method: 'GET',
+              headers: this._buildHeaders(token),
+            });
+          } catch (_err) {
+            throw new Error(this._formatNetworkError(normalized));
+          }
+
+          if (response.status === 401 || response.status === 403) {
+            throw new Error('Token rechazado por el servidor Python (401/403). Verifica TRANSCRIBER_TOKEN.');
+          }
+          if (!response.ok) {
+            throw new Error(`El servidor Python respondió con error HTTP ${response.status}.`);
+          }
+          return response.json();
+        },
+
+        async transcribe(file, { baseUrl, token = '', language = 'es', signal = null, fetchImpl = fetch } = {}) {
+          this.validateMediaFile(file);
+          const normalized = this.normalizeBaseUrl(baseUrl);
+
+          const formData = new FormData();
+          formData.append('file', file, file.name || 'video.mp4');
+          if (language && language !== 'auto') {
+            formData.append('language', language);
+          }
+
+          let response;
+          try {
+            response = await fetchImpl(`${normalized}/transcribe`, {
+              method: 'POST',
+              headers: this._buildHeaders(token),
+              body: formData,
+              signal: signal || undefined,
+            });
+          } catch (err) {
+            if (err && err.name === 'AbortError') {
+              throw err;
+            }
+            throw new Error(this._formatNetworkError(normalized));
+          }
+
+          if (!response.ok) {
+            let serverDetail = '';
+            try {
+              const errJson = await response.json();
+              serverDetail = errJson && errJson.detail ? String(errJson.detail) : '';
+            } catch (_ignore) {
+              // Ignorar si no es JSON
+            }
+            if (response.status === 401 || response.status === 403) {
+              throw new Error(serverDetail || 'Acceso denegado (401/403). Revisa el token del servidor Python en Ajustes.');
+            }
+            if (response.status === 413) {
+              throw new Error(serverDetail || 'El video supera el tamaño máximo permitido por el servidor Python.');
+            }
+            throw new Error(serverDetail || `Error del servidor Python (HTTP ${response.status}).`);
+          }
+
+          const payload = await response.json();
+          const text = payload && typeof payload.text === 'string' ? payload.text.trim() : '';
+          if (!text) {
+            throw new Error('El servidor Python completó el proceso, pero no devolvió texto transcrito.');
+          }
+          return {
+            title: payload.title || DocumentProcessor._stripExtension(file.name),
+            text,
+            language: payload.language || language,
+            duration: payload.duration || 0,
+            segmentsCount: payload.segmentsCount || 0,
+          };
+        },
+
+        _formatNetworkError(normalizedUrl) {
+          const isHttpsPage = typeof location !== 'undefined' && location.protocol === 'https:';
+          const isHttpTarget = normalizedUrl.startsWith('http://') && !/^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(normalizedUrl);
+          if (isHttpsPage && isHttpTarget) {
+            return 'GitHub Pages usa HTTPS y el navegador bloquea conexiones a servidores HTTP remotos. Expón tu servidor Python con HTTPS (ej. Render, Railway o Cloudflare Tunnel).';
+          }
+          return `No se pudo conectar con ${normalizedUrl}. Verifica que server.py esté encendido y que ALLOWED_ORIGINS incluya este sitio.`;
         },
       };
 
@@ -2920,6 +3209,8 @@
             neuralApiKey: '',
             neuralModel: 'tts-1',
             neuralVoice: 'nova',
+            pythonTranscriberUrl: 'http://localhost:8000',
+            pythonTranscriberToken: '',
             seededSample: false,
           };
 
@@ -2963,6 +3254,8 @@
           this.documents = [];
           this.prefs = null;
           this.pendingDeleteId = null;
+          this.selectedVideoFile = null;
+          this.videoAbortController = null;
           this.toastTimer = null;
           this.lastRenderedDocId = null;
           this.lastActiveTranscriptIdx = -1;
@@ -3014,8 +3307,10 @@
 
             tabUploadBtn: document.getElementById('tabUploadBtn'),
             tabPasteBtn: document.getElementById('tabPasteBtn'),
+            tabVideoBtn: document.getElementById('tabVideoBtn'),
             panelUpload: document.getElementById('panelUpload'),
             panelPaste: document.getElementById('panelPaste'),
+            panelVideo: document.getElementById('panelVideo'),
             dropzone: document.getElementById('dropzone'),
             fileInput: document.getElementById('fileInput'),
             selectFileBtn: document.getElementById('selectFileBtn'),
@@ -3023,6 +3318,17 @@
             pasteTitleInput: document.getElementById('pasteTitleInput'),
             pasteTextInput: document.getElementById('pasteTextInput'),
             pasteWordPreview: document.getElementById('pasteWordPreview'),
+            videoEndpointPreview: document.getElementById('videoEndpointPreview'),
+            configurePythonBtn: document.getElementById('configurePythonBtn'),
+            videoForm: document.getElementById('videoForm'),
+            videoDropzone: document.getElementById('videoDropzone'),
+            videoFileInput: document.getElementById('videoFileInput'),
+            selectVideoBtn: document.getElementById('selectVideoBtn'),
+            selectedVideoSummary: document.getElementById('selectedVideoSummary'),
+            videoTitleInput: document.getElementById('videoTitleInput'),
+            videoLangSelect: document.getElementById('videoLangSelect'),
+            cancelVideoBtn: document.getElementById('cancelVideoBtn'),
+            transcribeVideoBtn: document.getElementById('transcribeVideoBtn'),
             uploadAlert: document.getElementById('uploadAlert'),
             uploadAlertText: document.getElementById('uploadAlertText'),
 
@@ -3045,6 +3351,13 @@
             toggleApiKeyVisibilityBtn: document.getElementById('toggleApiKeyVisibilityBtn'),
             neuralModelInput: document.getElementById('neuralModelInput'),
             neuralVoiceInput: document.getElementById('neuralVoiceInput'),
+            pythonSettingsSection: document.getElementById('pythonSettingsSection'),
+            pythonUrlInput: document.getElementById('pythonUrlInput'),
+            pythonTokenInput: document.getElementById('pythonTokenInput'),
+            togglePythonTokenBtn: document.getElementById('togglePythonTokenBtn'),
+            testPythonConnBtn: document.getElementById('testPythonConnBtn'),
+            pythonTestAlert: document.getElementById('pythonTestAlert'),
+            pythonTestAlertText: document.getElementById('pythonTestAlertText'),
             saveSettingsBtn: document.getElementById('saveSettingsBtn'),
 
             deleteConfirmModal: document.getElementById('deleteConfirmModal'),
@@ -3110,6 +3423,12 @@
           this.player.engineType = this.prefs.engineType === 'neural' ? 'neural' : 'native';
           this.updateEngineHeaderBadge();
           this.el.speedBtn.textContent = `${this.player.rate}x`;
+          this.updateVideoEndpointPreview();
+        }
+
+        updateVideoEndpointPreview() {
+          const url = (this.prefs && this.prefs.pythonTranscriberUrl ? this.prefs.pythonTranscriberUrl : '').trim();
+          this.el.videoEndpointPreview.textContent = url || 'Sin configurar (abrir Ajustes)';
         }
 
         async populateNativeVoices() {
@@ -3185,6 +3504,7 @@
           // Pestañas de carga
           this.el.tabUploadBtn.addEventListener('click', () => this.switchInputTab('upload'));
           this.el.tabPasteBtn.addEventListener('click', () => this.switchInputTab('paste'));
+          this.el.tabVideoBtn.addEventListener('click', () => this.switchInputTab('video'));
 
           // Subida de archivos y drag & drop
           this.el.selectFileBtn.addEventListener('click', () => this.el.fileInput.click());
@@ -3221,6 +3541,42 @@
           this.el.pasteForm.addEventListener('submit', (e) => {
             e.preventDefault();
             this.handlePasteSubmit();
+          });
+
+          // Video con servidor Python
+          this.el.configurePythonBtn.addEventListener('click', () => this.openSettingsModal(true));
+          this.el.selectVideoBtn.addEventListener('click', () => this.el.videoFileInput.click());
+          this.el.videoFileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (file) {
+              this.handleVideoFilePicked(file);
+              this.el.videoFileInput.value = '';
+            }
+          });
+          ['dragenter', 'dragover'].forEach((evt) => {
+            this.el.videoDropzone.addEventListener(evt, (e) => {
+              e.preventDefault();
+              this.el.videoDropzone.classList.add('is-dragover');
+            });
+          });
+          ['dragleave', 'drop'].forEach((evt) => {
+            this.el.videoDropzone.addEventListener(evt, (e) => {
+              e.preventDefault();
+              this.el.videoDropzone.classList.remove('is-dragover');
+            });
+          });
+          this.el.videoDropzone.addEventListener('drop', (e) => {
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file) this.handleVideoFilePicked(file);
+          });
+          this.el.videoForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            this.handleVideoTranscribeSubmit();
+          });
+          this.el.cancelVideoBtn.addEventListener('click', () => {
+            if (this.videoAbortController) {
+              this.videoAbortController.abort();
+            }
           });
 
           // Controles del reproductor
@@ -3267,6 +3623,12 @@
             this.el.neuralApiKeyInput.type = isPwd ? 'text' : 'password';
             this.el.toggleApiKeyVisibilityBtn.textContent = isPwd ? 'Ocultar' : 'Ver';
           });
+          this.el.togglePythonTokenBtn.addEventListener('click', () => {
+            const isPwd = this.el.pythonTokenInput.type === 'password';
+            this.el.pythonTokenInput.type = isPwd ? 'text' : 'password';
+            this.el.togglePythonTokenBtn.textContent = isPwd ? 'Ocultar' : 'Ver';
+          });
+          this.el.testPythonConnBtn.addEventListener('click', () => this.handleTestPythonConnection());
           this.el.saveSettingsBtn.addEventListener('click', () => this.saveSettingsFromModal());
 
           // Modal Eliminación
@@ -3292,11 +3654,92 @@
 
         switchInputTab(mode) {
           const isUpload = mode === 'upload';
+          const isPaste = mode === 'paste';
+          const isVideo = mode === 'video';
           this.el.tabUploadBtn.setAttribute('aria-selected', String(isUpload));
-          this.el.tabPasteBtn.setAttribute('aria-selected', String(!isUpload));
+          this.el.tabPasteBtn.setAttribute('aria-selected', String(isPaste));
+          this.el.tabVideoBtn.setAttribute('aria-selected', String(isVideo));
           this.el.panelUpload.hidden = !isUpload;
-          this.el.panelPaste.hidden = isUpload;
+          this.el.panelPaste.hidden = !isPaste;
+          this.el.panelVideo.hidden = !isVideo;
           this.hideUploadAlert();
+        }
+
+        handleVideoFilePicked(file) {
+          this.hideUploadAlert();
+          try {
+            VideoTranscriber.validateMediaFile(file);
+            this.selectedVideoFile = file;
+            const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+            this.el.selectedVideoSummary.textContent = `Archivo listo: ${file.name} (${sizeMb} MB)`;
+            this.el.selectedVideoSummary.hidden = false;
+            this.el.transcribeVideoBtn.disabled = false;
+            if (!this.el.videoTitleInput.value.trim()) {
+              this.el.videoTitleInput.value = DocumentProcessor._stripExtension(
+                (file.name || '').replace(/\.[^.]+$/, '')
+              );
+            }
+          } catch (err) {
+            this.selectedVideoFile = null;
+            this.el.selectedVideoSummary.hidden = true;
+            this.el.transcribeVideoBtn.disabled = true;
+            this.showUploadAlert(err.message || 'Archivo de video no compatible.', 'is-warning');
+          }
+        }
+
+        async handleVideoTranscribeSubmit() {
+          this.hideUploadAlert();
+          if (!this.selectedVideoFile) {
+            this.showUploadAlert('Elige primero un archivo de video o audio para transcribir.', 'is-warning');
+            return;
+          }
+
+          const baseUrl = (this.prefs && this.prefs.pythonTranscriberUrl) || '';
+          const token = (this.prefs && this.prefs.pythonTranscriberToken) || '';
+          const language = this.el.videoLangSelect.value || 'es';
+          const customTitle = this.el.videoTitleInput.value.trim();
+
+          const controller = new AbortController();
+          this.videoAbortController = controller;
+          this.el.transcribeVideoBtn.disabled = true;
+          this.el.selectVideoBtn.disabled = true;
+          this.el.cancelVideoBtn.hidden = false;
+          this.showUploadAlert(
+            `Subiendo y transcribiendo "${this.selectedVideoFile.name}" en tu servidor Python...`,
+            'is-info'
+          );
+
+          try {
+            const result = await VideoTranscriber.transcribe(this.selectedVideoFile, {
+              baseUrl,
+              token,
+              language,
+              signal: controller.signal,
+            });
+            const docPayload = DocumentProcessor.processTranscribedVideo(
+              result.text,
+              customTitle || result.title
+            );
+            await this.addAndActivateDocument(docPayload);
+            this.selectedVideoFile = null;
+            this.el.selectedVideoSummary.hidden = true;
+            this.el.videoTitleInput.value = '';
+            this.showUploadAlert(
+              `Video transcrito: "${docPayload.title}" (${docPayload.wordCount} palabras · ${docPayload.chunks.length} fragmentos).`,
+              'is-success'
+            );
+          } catch (err) {
+            if (err && err.name === 'AbortError') {
+              this.showUploadAlert('Transcripción cancelada.', 'is-warning');
+            } else {
+              this.showUploadAlert(err.message || 'No se pudo transcribir el video.', 'is-error');
+            }
+          } finally {
+            this.videoAbortController = null;
+            this.el.selectVideoBtn.disabled = false;
+            this.el.cancelVideoBtn.hidden = true;
+            this.el.transcribeVideoBtn.disabled = !this.selectedVideoFile;
+          }
         }
 
         async handleFileSelected(file) {
@@ -3689,7 +4132,7 @@
         }
 
         /* ---------------- AJUSTES ---------------- */
-        openSettingsModal() {
+        openSettingsModal(focusPython = false) {
           const p = this.prefs || {};
           this.setSettingsEngineDraft(p.engineType === 'neural' ? 'neural' : 'native');
           this.el.neuralProviderSelect.value = p.neuralProvider || 'openai';
@@ -3698,8 +4141,16 @@
           this.el.neuralApiKeyInput.value = p.neuralApiKey || '';
           this.el.neuralModelInput.value = p.neuralModel || 'tts-1';
           this.el.neuralVoiceInput.value = p.neuralVoice || 'nova';
+          this.el.pythonUrlInput.value = p.pythonTranscriberUrl || 'http://localhost:8000';
+          this.el.pythonTokenInput.value = p.pythonTranscriberToken || '';
+          this.el.pythonTestAlert.hidden = true;
           this.el.settingsModal.hidden = false;
-          this.el.closeSettingsBtn.focus();
+          if (focusPython) {
+            this.el.pythonSettingsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            this.el.pythonUrlInput.focus();
+          } else {
+            this.el.closeSettingsBtn.focus();
+          }
         }
 
         closeSettingsModal() {
@@ -3716,6 +4167,29 @@
           this.el.neuralSettingsSection.hidden = !isNeural;
         }
 
+        async handleTestPythonConnection() {
+          const rawUrl = this.el.pythonUrlInput.value.trim();
+          const token = this.el.pythonTokenInput.value.trim();
+          this.el.testPythonConnBtn.disabled = true;
+          this.el.pythonTestAlert.className = 'inline-alert is-info';
+          this.el.pythonTestAlertText.textContent = 'Probando conexión con el servidor Python...';
+          this.el.pythonTestAlert.hidden = false;
+          this.el.pythonTestAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+          try {
+            const info = await VideoTranscriber.checkHealth(rawUrl, token);
+            const modelName = info && info.model ? ` (modelo Whisper: ${info.model})` : '';
+            this.el.pythonTestAlert.className = 'inline-alert is-success';
+            this.el.pythonTestAlertText.textContent = `Conexión verificada${modelName}. Listo para transcribir videos.`;
+          } catch (err) {
+            this.el.pythonTestAlert.className = 'inline-alert is-error';
+            this.el.pythonTestAlertText.textContent = err.message || 'No se pudo conectar con el servidor Python.';
+          } finally {
+            this.el.testPythonConnBtn.disabled = false;
+            this.el.pythonTestAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+
         async saveSettingsFromModal() {
           const updated = {
             engineType: this.settingsDraftEngine || 'native',
@@ -3725,6 +4199,8 @@
             neuralApiKey: this.el.neuralApiKeyInput.value.trim(),
             neuralModel: this.el.neuralModelInput.value.trim() || 'tts-1',
             neuralVoice: this.el.neuralVoiceInput.value || 'nova',
+            pythonTranscriberUrl: this.el.pythonUrlInput.value.trim() || 'http://localhost:8000',
+            pythonTranscriberToken: this.el.pythonTokenInput.value.trim(),
           };
 
           this.prefs = await this.storage.savePreferences(updated);
@@ -3738,13 +4214,10 @@
           this.player.setNativeVoice(this.prefs.nativeVoiceURI);
           this.player.setEngineType(this.prefs.engineType);
           this.updateEngineHeaderBadge();
+          this.updateVideoEndpointPreview();
           this.clearPlayerAlert();
           this.closeSettingsModal();
-          this.showToast(
-            this.prefs.engineType === 'neural'
-              ? 'Motor B (Voz Neural) activado'
-              : 'Motor A (Voz Nativa sin conexión) activado'
-          );
+          this.showToast('Ajustes guardados');
         }
 
         updateEngineHeaderBadge() {
@@ -3898,6 +4371,7 @@
       // Exponer núcleo para verificación automatizada sin afectar ejecución en navegador
       globalScope.__CantosCore = {
         DocumentProcessor,
+        VideoTranscriber,
         BaseTTSEngine,
         NativeTTSEngine,
         NeuralTTSEngine,

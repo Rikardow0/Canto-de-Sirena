@@ -29,6 +29,7 @@ function loadCantosCore() {
     Array,
     Object,
     JSON,
+    FormData,
     navigator: {},
   };
   sandbox.window = sandbox;
@@ -39,7 +40,7 @@ function loadCantosCore() {
 }
 
 const core = loadCantosCore();
-const { DocumentProcessor, NativeTTSEngine, PlayerController } = core;
+const { DocumentProcessor, VideoTranscriber, NativeTTSEngine, PlayerController } = core;
 
 test('DocumentProcessor.sanitizeText replaces URLs, strips decorative bars, and preserves title pauses', () => {
   const input = [
@@ -202,3 +203,83 @@ test('PlayerController calculates duration at 150 WPM dynamically adjusted by sp
   // 150 words / (150 * 1.25 / 60) = 48 seconds -> 00:48
   assert.equal(controller.getDurationStats().totalFormatted, '00:48');
 });
+
+test('VideoTranscriber validates URLs and media files strictly', () => {
+  assert.equal(
+    VideoTranscriber.normalizeBaseUrl('https://mi-transcriptor.onrender.com///'),
+    'https://mi-transcriptor.onrender.com'
+  );
+  assert.throws(() => VideoTranscriber.normalizeBaseUrl(''), /Configura primero/);
+  assert.throws(() => VideoTranscriber.normalizeBaseUrl('javascript:alert(1)'), /http:\/\/ o https:\/\//);
+
+  assert.doesNotThrow(() => VideoTranscriber.validateMediaFile({ name: 'clase.mp4', type: 'video/mp4', size: 1024 }));
+  assert.throws(() => VideoTranscriber.validateMediaFile({ name: 'malware.exe', type: 'application/octet-stream', size: 512 }), /Formato no compatible/);
+  assert.throws(() => VideoTranscriber.validateMediaFile({ name: 'vacio.mp4', type: 'video/mp4', size: 0 }), /vacío/);
+});
+
+test('VideoTranscriber sends Bearer token on checkHealth and transcribe and handles errors', async () => {
+  const captured: Array<{ url: string; init: any }> = [];
+  const fakeFetch = async (url: string, init: any) => {
+    captured.push({ url, init });
+    if (url.endsWith('/health')) {
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return { status: 'ok', model: 'base' };
+        },
+      };
+    }
+    return {
+      ok: true,
+      status: 200,
+      async json() {
+        return {
+          title: 'Clase grabada',
+          text: 'Esta es una transcripción generada por el servidor Python con Whisper.',
+          language: 'es',
+          duration: 14.5,
+          segmentsCount: 2,
+        };
+      },
+    };
+  };
+
+  const health = await VideoTranscriber.checkHealth('http://localhost:8000/', 'mi-token-secreto', fakeFetch);
+  assert.equal(health.model, 'base');
+  assert.equal(captured[0].url, 'http://localhost:8000/health');
+  assert.equal(captured[0].init.headers.Authorization, 'Bearer mi-token-secreto');
+
+  const sampleBlob = new Blob(['fake-mp4-bytes'], { type: 'video/mp4' });
+  Object.defineProperty(sampleBlob, 'name', { value: 'demo.mp4' });
+
+  const result = await VideoTranscriber.transcribe(sampleBlob, {
+    baseUrl: 'http://localhost:8000',
+    token: 'mi-token-secreto',
+    language: 'es',
+    fetchImpl: fakeFetch,
+  });
+
+  assert.equal(captured[1].url, 'http://localhost:8000/transcribe');
+  assert.equal(captured[1].init.method, 'POST');
+  assert.equal(captured[1].init.headers.Authorization, 'Bearer mi-token-secreto');
+  assert.equal(result.title, 'Clase grabada');
+  assert.ok(result.text.includes('servidor Python'));
+
+  // Verify 401 surfaces clear error
+  await assert.rejects(
+    () =>
+      VideoTranscriber.transcribe(sampleBlob, {
+        baseUrl: 'http://localhost:8000',
+        fetchImpl: async () => ({
+          ok: false,
+          status: 401,
+          async json() {
+            return { detail: 'Token inválido' };
+          },
+        }),
+      }),
+    /Token inválido/
+  );
+});
+
