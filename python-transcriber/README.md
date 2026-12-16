@@ -27,6 +27,9 @@ uvicorn server:app --host 0.0.0.0 --port 8000
 2. Toca **Ajustes** → sección **Transcripción de videos (Python)**.
 3. Escribe la URL de tu servidor (por ejemplo `http://localhost:8000` en local, o tu URL HTTPS si lo despliegas en Render, Railway, Fly.io o un túnel HTTPS como Cloudflare Tunnel).
 4. Si definiste `TRANSCRIBER_TOKEN`, ingrésalo en el campo de token y pulsa **Probar conexión**.
-5. Ve a la pestaña **Video (Python)** en *Nueva nota de voz*, selecciona tu video y pulsa **Transcribir y crear nota**.
+5. Ve a la pestaña **Video** en *Nueva nota de voz*, selecciona **Subir archivo** o **Desde enlace** y elige:
+   - **Desde enlace** (`POST /transcribe-url`): pega un enlace de YouTube (lee únicamente los subtítulos públicos con `youtube-transcript-api`, sin descargar el video) o un enlace HTTPS directo a un archivo `.mp4`/`.mp3`/`.m4a`/`.wav` público para convertirlo directo a texto con nombres diferenciados y escucharlo con voces.
+   - **Convertir a audio** (para archivos subidos): extrae y descarga el sonido en `.mp3`, `.m4a` (vía `ffmpeg` en Python) o `.wav`.
+   - **Convertir a texto**: transcribe diferenciando personas con nombres (`Ana:`, `Carlos:`, etc.), edita o reasigna nombres en vivo, copia/descarga en `.txt` o escúchalo como nota de voz interactiva.
 
 > **Nota sobre HTTPS en GitHub Pages:** si abres la web desde `https://tuusuario.github.io` en el celular, el navegador exige que tu servidor Python también responda por **HTTPS** (por ejemplo mediante Render, Railway o Cloudflare Tunnel). En tu propia PC, `http://localhost:8000` funciona directo sin certificado.

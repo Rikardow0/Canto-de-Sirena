@@ -9,6 +9,13 @@
   <meta property="og:description" content="Escucha documentos .docx y .txt en tu celular o PC como una nota de voz interactiva con seguimiento sincronizado y Modo Bolsillo." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#120d1d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CantosVoz" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -389,7 +396,345 @@
       justify-content: flex-end;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 4px;
+      margin-top: 8px;
+    }
+
+    .video-format-group {
+      margin-top: 10px;
+    }
+
+    .converted-audio-card {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-accent);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .converted-audio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .converted-audio-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .converted-audio-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .converted-audio-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .converted-audio-player {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 10px;
+      accent-color: var(--accent-primary);
+    }
+
+    .video-source-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+
+    .video-source-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .video-source-btn[aria-pressed="true"] {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .video-link-box {
+      padding: 16px 14px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .video-link-hint {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .video-diarize-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(13, 9, 24, 0.55);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      user-select: none;
+    }
+
+    .checkbox-row input[type="checkbox"],
+    .checkbox-inline input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--accent-primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .converted-text-card {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-accent);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .converted-text-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .speaker-editor-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(28, 20, 46, 0.65);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .speaker-editor-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .speaker-editor-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .speaker-chips-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .speaker-chip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 4px 2px 10px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      min-height: 46px;
+      flex: 1 1 190px;
+      max-width: 100%;
+    }
+
+    .speaker-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .speaker-name-input {
+      width: 100%;
+      min-width: 72px;
+      background: transparent;
+      border: 0;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .speaker-name-input:focus-visible {
+      outline: 2px solid var(--accent-secondary);
+      border-radius: 4px;
+    }
+
+    .speaker-gender-btn {
+      flex-shrink: 0;
+      min-height: 44px;
+      min-width: 64px;
+      padding: 0 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      background: rgba(0, 102, 255, 0.16);
+      color: #93c5fd;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .speaker-gender-btn:hover {
+      background: rgba(0, 102, 255, 0.28);
+      color: #dbeafe;
+    }
+
+    .speaker-gender-btn.is-female {
+      border-color: rgba(244, 114, 182, 0.45);
+      background: rgba(236, 72, 153, 0.16);
+      color: #f9a8d4;
+    }
+
+    .speaker-gender-btn.is-female:hover {
+      background: rgba(236, 72, 153, 0.28);
+      color: #fce7f3;
+    }
+
+    .speaker-defaults-hint {
+      margin: 4px 0 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .speaker-editor-hint {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .dialogue-preview-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .dialogue-turn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(28, 20, 46, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--speaker-color, var(--accent-secondary));
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dialogue-turn-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dialogue-speaker-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--speaker-color, var(--accent-secondary));
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+    }
+
+    .dialogue-speaker-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-strong);
+    }
+
+    .dialogue-time {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .dialogue-turn-text {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .converted-text-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .dropzone {
@@ -997,6 +1342,337 @@
       font-weight: 600;
     }
 
+    /* Banner sin conexión (visible únicamente cuando el dispositivo pierde internet) */
+    .offline-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #fde68a;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.45;
+      grid-column: 1 / -1;
+    }
+
+    .offline-banner[hidden] {
+      display: none;
+    }
+
+    /* Barra de guardado completo sin internet dentro del reproductor */
+    .offline-prepare-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(18, 13, 29, 0.65);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .offline-prepare-bar[hidden] {
+      display: none;
+    }
+
+    .offline-prepare-bar.is-ready {
+      border-color: rgba(34, 197, 94, 0.4);
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    .offline-prepare-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 200px;
+    }
+
+    .offline-prepare-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .offline-prepare-bar.is-ready .offline-prepare-title {
+      color: #86efac;
+    }
+
+    .offline-prepare-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .offline-prepare-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-accent);
+      background: var(--accent-soft);
+      color: #dbeafe;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .offline-prepare-btn:hover:not(:disabled) {
+      background: var(--accent-soft-strong);
+      color: #ffffff;
+    }
+
+    .offline-prepare-btn.is-ready {
+      border-color: rgba(34, 197, 94, 0.5);
+      background: rgba(34, 197, 94, 0.16);
+      color: #bbf7d0;
+    }
+
+    .offline-prepare-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Panel de notas con minuto y segundo */
+    .annotations-section {
+      margin-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .annotations-section[hidden] {
+      display: none;
+    }
+
+    .annotations-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .annotations-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .annotations-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .annotations-copy-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .annotations-copy-btn:hover {
+      border-color: var(--border-accent);
+      color: var(--text-primary);
+    }
+
+    .annotation-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .annotation-time-btn {
+      min-height: 44px;
+      min-width: 72px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-accent);
+      background: var(--accent-soft);
+      color: #93c5fd;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .annotation-time-btn:hover {
+      background: var(--accent-soft-strong);
+      color: #ffffff;
+    }
+
+    .annotation-input {
+      flex: 1 1 180px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+
+    .annotation-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .annotation-input:focus {
+      outline: none;
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+    }
+
+    .annotation-save-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 0;
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .annotation-save-btn:hover:not(:disabled) {
+      background: var(--accent-primary-hover);
+    }
+
+    .annotation-save-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .annotation-hint {
+      margin: -4px 0 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .annotations-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+    }
+
+    .annotation-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(18, 13, 29, 0.62);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .annotation-jump-btn {
+      min-height: 44px;
+      min-width: 66px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-accent);
+      background: var(--accent-soft);
+      color: #93c5fd;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .annotation-jump-btn:hover {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .annotation-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .annotation-text {
+      margin: 0;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .annotation-snippet {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      line-height: 1.35;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .annotation-delete-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .annotation-delete-btn:hover {
+      background: var(--danger-soft);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fda4af;
+    }
+
+    .annotations-empty {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 8px 2px 2px;
+    }
+
+    .note-offline-tag {
+      color: #86efac;
+      font-weight: 600;
+    }
+
     .empty-player-state {
       text-align: center;
       padding: 24px 12px;
@@ -1455,6 +2131,15 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" id="installAppBtn" class="icon-action-btn" aria-label="Instalar aplicación para usar sin internet" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="btn-label">Instalar</span>
+        </button>
+
         <button type="button" id="pocketModeBtn" class="icon-action-btn" aria-label="Activar Modo Bolsillo">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
@@ -1474,6 +2159,17 @@
   </header>
 
   <main class="app-shell">
+    <div id="offlineBanner" class="offline-banner" role="status" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="2" y1="2" x2="22" y2="22" />
+        <path d="M8.5 16.5a5 5 0 0 1 7 0" />
+        <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39" />
+        <path d="M14.2 10.22a10.94 10.94 0 0 1 4.8 2.33" />
+        <line x1="12" y1="20" x2="12.01" y2="20" />
+      </svg>
+      <span>Modo sin conexión activo — tus archivos completos y notas guardadas siguen funcionando en este dispositivo.</span>
+    </div>
+
     <!-- COLUMNA PRINCIPAL: BURBUJA DE NOTA DE VOZ Y TRANSCRIPCIÓN -->
     <div class="primary-column">
       <!-- BLOQUE 3: BURBUJA DE NOTA DE VOZ (REPRODUCTOR PRINCIPAL) -->
@@ -1566,6 +2262,67 @@
           Carga un archivo <strong>.docx</strong> o <strong>.txt</strong>, o pega un texto para escucharlo como nota de voz.
         </div>
 
+        <!-- Modo sin internet: guardar el archivo completo activo en el dispositivo -->
+        <div id="offlinePrepareBar" class="offline-prepare-bar" hidden>
+          <div class="offline-prepare-info">
+            <span id="offlinePrepareTitle" class="offline-prepare-title">Usar este archivo sin internet</span>
+            <span id="offlinePrepareSub" class="offline-prepare-sub">Guarda el documento completo (y su audio si usas Voz Neural) en este navegador.</span>
+          </div>
+          <button type="button" id="offlinePrepareBtn" class="offline-prepare-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+              <polyline points="17 21 17 13 7 13 7 21" />
+              <polyline points="7 3 7 8 15 8" />
+            </svg>
+            <span id="offlinePrepareBtnLabel">Guardar sin internet</span>
+          </button>
+        </div>
+
+        <!-- Notas con marca de minuto y segundo -->
+        <div id="annotationsSection" class="annotations-section" hidden>
+          <div class="annotations-head">
+            <div class="annotations-head-left">
+              <h3 class="section-title">Notas por minuto</h3>
+              <span id="annotationsCount" class="annotations-count tabular-nums">0 notas</span>
+            </div>
+            <button type="button" id="copyAnnotationsBtn" class="annotations-copy-btn" hidden>
+              Copiar notas
+            </button>
+          </div>
+
+          <form id="annotationForm" class="annotation-form" novalidate>
+            <button
+              type="button"
+              id="annotationTimeBtn"
+              class="annotation-time-btn tabular-nums"
+              title="Marca de minuto y segundo capturada. Pulsa para actualizar al segundo actual."
+              aria-label="Minuto y segundo de la nota"
+            >
+              00:00
+            </button>
+            <input
+              type="text"
+              id="annotationInput"
+              class="annotation-input"
+              placeholder="Escribe una nota en este minuto y segundo..."
+              maxlength="500"
+              autocomplete="off"
+              aria-label="Texto de la nota en el minuto actual"
+            />
+            <button type="submit" id="saveAnnotationBtn" class="annotation-save-btn">
+              Guardar nota
+            </button>
+          </form>
+          <p id="annotationHint" class="annotation-hint">
+            Al escribir se congela el minuto y segundo exacto. Toca cualquier marca guardada para volver a ese punto.
+          </p>
+
+          <ul id="annotationsList" class="annotations-list" aria-label="Notas guardadas con minuto y segundo"></ul>
+          <p id="annotationsEmpty" class="annotations-empty">
+            Aún no hay notas en este archivo. Escribe una idea mientras escuchas para marcar su minuto y segundo.
+          </p>
+        </div>
+
         <!-- Panel desplegable de transcripción sincronizada -->
         <div id="transcriptDrawer" class="transcript-drawer" hidden>
           <div class="transcript-header">
@@ -1648,15 +2405,39 @@
           </div>
 
           <form id="videoForm" novalidate>
-            <div id="videoDropzone" class="dropzone">
+            <div class="video-source-toggle" role="group" aria-label="Origen del video">
+              <button type="button" id="videoSourceLinkBtn" class="video-source-btn" aria-pressed="true">
+                Desde enlace
+              </button>
+              <button type="button" id="videoSourceFileBtn" class="video-source-btn" aria-pressed="false">
+                Subir archivo
+              </button>
+            </div>
+
+            <div id="videoLinkBox" class="video-link-box">
+              <label for="videoUrlInput" class="field-label">Enlace del video o audio</label>
+              <input
+                type="url"
+                id="videoUrlInput"
+                class="text-input"
+                placeholder="https://www.youtube.com/watch?v=... o enlace directo .mp4/.mp3"
+                autocomplete="off"
+                inputmode="url"
+              />
+              <p class="video-link-hint">
+                Sin descargar videos de YouTube: lee la transcripción pública con nombres diferenciados (o transcribe enlaces HTTPS directos a .mp4/.mp3) y la prepara con voces distintas para escuchar.
+              </p>
+            </div>
+
+            <div id="videoDropzone" class="dropzone" hidden>
               <div class="dropzone-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="2" y="4" width="15" height="16" rx="2.5" />
                   <path d="m17 10 5-3v10l-5-3Z" />
                 </svg>
               </div>
-              <p class="dropzone-title">Sube un video para transcribir con Python</p>
-              <p class="dropzone-subtitle">Compatible con .mp4, .mov, .mkv, .webm o audio. Al transcribirse se guarda directo como nota de voz.</p>
+              <p class="dropzone-title">Sube un video para convertir a texto o audio</p>
+              <p class="dropzone-subtitle">Compatible con .mp4, .mov, .mkv, .webm o audio. Convierte a texto diferenciando personas por nombre, o extrae el audio.</p>
               <input type="file" id="videoFileInput" class="sr-only" accept="video/*,audio/*,.mp4,.mov,.mkv,.webm,.avi,.m4v,.mp3,.wav,.m4a,.ogg,.flac" />
               <button type="button" id="selectVideoBtn" class="secondary-btn">
                 Elegir video o audio
@@ -1667,7 +2448,7 @@
             <div class="video-form-row">
               <div class="field-group">
                 <label for="videoTitleInput" class="field-label">Título (opcional)</label>
-                <input type="text" id="videoTitleInput" class="text-input" placeholder="Ej. Clase grabada" maxlength="120" />
+                <input type="text" id="videoTitleInput" class="text-input" placeholder="Ej. Entrevista o clase" maxlength="120" />
               </div>
               <div class="field-group">
                 <label for="videoLangSelect" class="field-label">Idioma hablado</label>
@@ -1679,15 +2460,98 @@
               </div>
             </div>
 
+            <div class="video-diarize-box">
+              <label class="checkbox-row" for="videoDiarizeCheckbox">
+                <input type="checkbox" id="videoDiarizeCheckbox" checked />
+                <span>Diferenciar personas con nombres en el texto y voces</span>
+              </label>
+              <div id="videoSpeakerNamesGroup" class="field-group">
+                <label for="videoSpeakerNamesInput" class="field-label">Nombres de las personas (opcional, separados por coma)</label>
+                <input
+                  type="text"
+                  id="videoSpeakerNamesInput"
+                  class="text-input"
+                  placeholder="Vacío = aleatorio: Rikardo, Luna, Raul, Ike, Ela, Alexis"
+                  maxlength="240"
+                />
+                <p class="speaker-defaults-hint">
+                  Si lo dejas vacío, se eligen al azar nombres diferenciados: Hombres (Rikardo, Raul, Ike, Alexis) y Mujeres (Luna, Ela) con voces distintas.
+                </p>
+              </div>
+            </div>
+
+            <div id="videoAudioFormatGroup" class="field-group video-format-group" hidden>
+              <label for="videoAudioFormatSelect" class="field-label">Formato al convertir a audio</label>
+              <select id="videoAudioFormatSelect" class="select-input">
+                <option value="mp3">MP3 — ligero y universal (vía Python)</option>
+                <option value="m4a">M4A — AAC para celular (vía Python)</option>
+                <option value="wav-local">WAV — 100 % local sin servidor</option>
+              </select>
+            </div>
+
             <div class="video-actions-row">
               <button type="button" id="cancelVideoBtn" class="secondary-btn" hidden>
                 Cancelar
               </button>
+              <button type="button" id="convertAudioBtn" class="secondary-btn" disabled hidden>
+                Convertir a audio
+              </button>
               <button type="submit" id="transcribeVideoBtn" class="primary-btn" disabled>
-                Transcribir y crear nota
+                Convertir enlace a texto
               </button>
             </div>
           </form>
+
+          <div id="convertedAudioCard" class="converted-audio-card" hidden>
+            <div class="converted-audio-head">
+              <div class="converted-audio-info">
+                <span id="convertedAudioTitle" class="converted-audio-title">audio.mp3</span>
+                <span id="convertedAudioMeta" class="converted-audio-meta tabular-nums">MP3 · 0.0 MB</span>
+              </div>
+              <button type="button" id="downloadConvertedAudioBtn" class="primary-btn">
+                Descargar audio
+              </button>
+            </div>
+            <audio id="convertedAudioPlayer" class="converted-audio-player" controls preload="metadata"></audio>
+          </div>
+
+          <div id="convertedTextCard" class="converted-text-card" hidden>
+            <div class="converted-text-head">
+              <div class="converted-audio-info">
+                <span id="convertedTextTitle" class="converted-audio-title">Texto transcrito</span>
+                <span id="convertedTextMeta" class="converted-audio-meta tabular-nums">0 personas · 0 palabras</span>
+              </div>
+              <label class="checkbox-inline" for="showTimestampsCheckbox">
+                <input type="checkbox" id="showTimestampsCheckbox" />
+                <span>Mostrar tiempos</span>
+              </label>
+            </div>
+
+            <div id="speakerEditorBar" class="speaker-editor-bar">
+              <div class="speaker-editor-top">
+                <span class="speaker-editor-label">Nombres diferenciados en el texto</span>
+                <button type="button" id="addSpeakerBtn" class="secondary-btn">
+                  + Persona
+                </button>
+              </div>
+              <div id="speakerChipsList" class="speaker-chips-list"></div>
+              <p class="speaker-editor-hint">Edita los nombres arriba o toca el nombre en cualquier párrafo para cambiar quién habla.</p>
+            </div>
+
+            <div id="convertedTextDialogue" class="dialogue-preview-list" role="list" aria-label="Texto convertido con nombres diferenciados"></div>
+
+            <div class="converted-text-actions">
+              <button type="button" id="copyConvertedTextBtn" class="secondary-btn">
+                Copiar texto
+              </button>
+              <button type="button" id="downloadConvertedTextBtn" class="secondary-btn">
+                Descargar .txt
+              </button>
+              <button type="button" id="saveTextAsNoteBtn" class="primary-btn">
+                Escuchar como nota de voz
+              </button>
+            </div>
+          </div>
         </div>
 
         <div id="uploadAlert" class="inline-alert" role="status" hidden>
@@ -1856,6 +2720,28 @@
       <div class="modal-footer">
         <button type="button" id="cancelDeleteBtn" class="secondary-btn">Cancelar</button>
         <button type="button" id="confirmDeleteBtn" class="danger-btn">Eliminar nota</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE INSTALACIÓN EN iOS SAFARI -->
+  <div id="iosInstallModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle" hidden>
+    <div class="modal-panel is-compact">
+      <div class="modal-header">
+        <h2 id="iosInstallTitle" class="modal-title">Instalar en iPhone o iPad</h2>
+        <button type="button" id="closeIosInstallBtn" class="modal-close-btn" aria-label="Cerrar instrucciones de instalación">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <p class="settings-desc" style="margin-bottom:0;">
+        1. Pulsa el botón <strong>Compartir</strong> en la barra inferior de Safari.<br />
+        2. Desliza y elige <strong>Añadir a pantalla de inicio</strong> para abrir Cantos de Sirena incluso sin internet.
+      </p>
+      <div class="modal-footer">
+        <button type="button" id="okIosInstallBtn" class="primary-btn">Entendido</button>
       </div>
     </div>
   </div>
@@ -2230,6 +3116,99 @@
           }
         },
 
+        validateVideoLink(rawUrl) {
+          const trimmed = (rawUrl || '').trim();
+          if (!trimmed) {
+            throw new Error('Pega primero el enlace del video o audio.');
+          }
+          let parsed;
+          try {
+            parsed = new URL(trimmed);
+          } catch (_err) {
+            throw new Error('El enlace no tiene un formato de URL válido.');
+          }
+          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+            throw new Error('El enlace debe comenzar con https:// o http://.');
+          }
+          const host = (parsed.hostname || '').toLowerCase();
+          const isYouTube = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'music.youtube.com'].includes(host);
+          if (!isYouTube && parsed.protocol !== 'https:') {
+            throw new Error('Los enlaces directos a archivos de audio o video deben usar https://.');
+          }
+          return { normalizedUrl: parsed.toString(), isYouTube };
+        },
+
+        async transcribeUrl(
+          rawUrl,
+          { baseUrl, token = '', language = 'es', diarize = true, speakerNames = '', signal = null, fetchImpl = fetch } = {}
+        ) {
+          const { normalizedUrl } = this.validateVideoLink(rawUrl);
+          const serverUrl = this.normalizeBaseUrl(baseUrl);
+
+          const headers = {
+            'Content-Type': 'application/json',
+            ...this._buildHeaders(token),
+          };
+
+          let response;
+          try {
+            response = await fetchImpl(`${serverUrl}/transcribe-url`, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                url: normalizedUrl,
+                language: language && language !== 'auto' ? language : 'auto',
+                diarize: Boolean(diarize),
+                speaker_names: speakerNames && String(speakerNames).trim() ? String(speakerNames).trim() : null,
+              }),
+              signal: signal || undefined,
+            });
+          } catch (err) {
+            if (err && err.name === 'AbortError') {
+              throw err;
+            }
+            throw new Error(this._formatNetworkError(serverUrl));
+          }
+
+          if (!response.ok) {
+            let serverDetail = '';
+            try {
+              const errJson = await response.json();
+              serverDetail = errJson && errJson.detail ? String(errJson.detail) : '';
+            } catch (_ignore) {
+              // Ignorar si no es JSON
+            }
+            if (response.status === 401 || response.status === 403) {
+              throw new Error(serverDetail || 'Acceso denegado (401/403). Revisa el token del servidor Python en Ajustes.');
+            }
+            if (response.status === 413) {
+              throw new Error(serverDetail || 'El archivo del enlace supera el tamaño máximo permitido.');
+            }
+            if (response.status === 503) {
+              throw new Error(serverDetail || 'Instala youtube-transcript-api en tu servidor Python (pip install -r requirements.txt).');
+            }
+            throw new Error(serverDetail || `Error del servidor Python (HTTP ${response.status}).`);
+          }
+
+          const payload = await response.json();
+          const text = payload && typeof payload.text === 'string' ? payload.text.trim() : '';
+          if (!text) {
+            throw new Error('El servidor Python no devolvió texto para este enlace.');
+          }
+          return {
+            title: payload.title || 'Video desde enlace',
+            text,
+            plainText: typeof payload.plainText === 'string' ? payload.plainText.trim() : text,
+            language: payload.language || language,
+            duration: payload.duration || 0,
+            segmentsCount: payload.segmentsCount || 0,
+            diarized: Boolean(payload.diarized),
+            sourceMode: payload.sourceMode || 'link',
+            speakers: Array.isArray(payload.speakers) ? payload.speakers : [],
+            segments: Array.isArray(payload.segments) ? payload.segments : [],
+          };
+        },
+
         _buildHeaders(token) {
           const headers = {};
           const cleanToken = (token || '').trim();
@@ -2260,7 +3239,10 @@
           return response.json();
         },
 
-        async transcribe(file, { baseUrl, token = '', language = 'es', signal = null, fetchImpl = fetch } = {}) {
+        async transcribe(
+          file,
+          { baseUrl, token = '', language = 'es', diarize = false, speakerNames = '', signal = null, fetchImpl = fetch } = {}
+        ) {
           this.validateMediaFile(file);
           const normalized = this.normalizeBaseUrl(baseUrl);
 
@@ -2268,6 +3250,10 @@
           formData.append('file', file, file.name || 'video.mp4');
           if (language && language !== 'auto') {
             formData.append('language', language);
+          }
+          formData.append('diarize', diarize ? 'true' : 'false');
+          if (speakerNames && String(speakerNames).trim()) {
+            formData.append('speaker_names', String(speakerNames).trim());
           }
 
           let response;
@@ -2310,9 +3296,13 @@
           return {
             title: payload.title || DocumentProcessor._stripExtension(file.name),
             text,
+            plainText: typeof payload.plainText === 'string' ? payload.plainText.trim() : text,
             language: payload.language || language,
             duration: payload.duration || 0,
             segmentsCount: payload.segmentsCount || 0,
+            diarized: Boolean(payload.diarized),
+            speakers: Array.isArray(payload.speakers) ? payload.speakers : [],
+            segments: Array.isArray(payload.segments) ? payload.segments : [],
           };
         },
 
@@ -2323,6 +3313,585 @@
             return 'GitHub Pages usa HTTPS y el navegador bloquea conexiones a servidores HTTP remotos. Expón tu servidor Python con HTTPS (ej. Render, Railway o Cloudflare Tunnel).';
           }
           return `No se pudo conectar con ${normalizedUrl}. Verifica que server.py esté encendido y que ALLOWED_ORIGINS incluya este sitio.`;
+        },
+      };
+
+      /* -----------------------------------------------------------------------
+         CAPA 1C: CONVERSOR DE VIDEO A AUDIO (VideoAudioConverter)
+         Convierte videos a MP3/M4A/WAV mediante el backend Python (FFmpeg)
+         o a WAV PCM 16-bit 100 % local en el navegador con Web Audio API.
+         ----------------------------------------------------------------------- */
+      const VideoAudioConverter = {
+        ALLOWED_SERVER_FORMATS: ['mp3', 'm4a', 'wav'],
+        MIME_BY_FORMAT: {
+          mp3: 'audio/mpeg',
+          m4a: 'audio/mp4',
+          wav: 'audio/wav',
+        },
+
+        sanitizeFilenameStem(rawName) {
+          const withoutExt = String(rawName || '').replace(/\.[^.]+$/, '');
+          const cleaned = withoutExt
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-zA-Z0-9_-]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+            .slice(0, 64);
+          return cleaned || 'audio-convertido';
+        },
+
+        encodeWavFromChannels(channelDataList, sampleRate) {
+          if (!Array.isArray(channelDataList) || channelDataList.length === 0) {
+            throw new Error('No se encontraron pistas de audio para codificar.');
+          }
+          const rate = Math.max(8000, Math.round(Number(sampleRate) || 44100));
+          const numChannels = Math.min(2, channelDataList.length);
+          const frameCount = channelDataList[0].length;
+          if (!frameCount) {
+            throw new Error('La pista de audio decodificada está vacía.');
+          }
+
+          const bytesPerSample = 2;
+          const blockAlign = numChannels * bytesPerSample;
+          const byteRate = rate * blockAlign;
+          const dataSize = frameCount * blockAlign;
+          const buffer = new ArrayBuffer(44 + dataSize);
+          const view = new DataView(buffer);
+
+          const writeAscii = (offset, str) => {
+            for (let i = 0; i < str.length; i++) {
+              view.setUint8(offset + i, str.charCodeAt(i));
+            }
+          };
+
+          writeAscii(0, 'RIFF');
+          view.setUint32(4, 36 + dataSize, true);
+          writeAscii(8, 'WAVE');
+          writeAscii(12, 'fmt ');
+          view.setUint32(16, 16, true); // PCM chunk size
+          view.setUint16(20, 1, true); // PCM format
+          view.setUint16(22, numChannels, true);
+          view.setUint32(24, rate, true);
+          view.setUint32(28, byteRate, true);
+          view.setUint16(32, blockAlign, true);
+          view.setUint16(34, 16, true); // bits per sample
+          writeAscii(36, 'data');
+          view.setUint32(40, dataSize, true);
+
+          let offset = 44;
+          for (let i = 0; i < frameCount; i++) {
+            for (let ch = 0; ch < numChannels; ch++) {
+              const raw = channelDataList[ch][i] || 0;
+              const clamped = Math.max(-1, Math.min(1, raw));
+              const sample = clamped < 0 ? Math.round(clamped * 0x8000) : Math.round(clamped * 0x7fff);
+              view.setInt16(offset, sample, true);
+              offset += 2;
+            }
+          }
+          return buffer;
+        },
+
+        async convertLocallyToWav(file, { title = '', signal } = {}) {
+          VideoTranscriber.validateMediaFile(file);
+          if (signal && signal.aborted) {
+            const abortErr = new Error('Conversión cancelada.');
+            abortErr.name = 'AbortError';
+            throw abortErr;
+          }
+
+          const AudioCtx = globalScope.AudioContext || globalScope.webkitAudioContext;
+          if (!AudioCtx) {
+            throw new Error('Tu navegador no soporta conversión local de audio. Selecciona MP3 o M4A vía Python.');
+          }
+
+          const rawBuffer = await file.arrayBuffer();
+          if (signal && signal.aborted) {
+            const abortErr = new Error('Conversión cancelada.');
+            abortErr.name = 'AbortError';
+            throw abortErr;
+          }
+
+          const audioCtx = new AudioCtx();
+          try {
+            const decoded = await audioCtx.decodeAudioData(rawBuffer.slice(0));
+            if (signal && signal.aborted) {
+              const abortErr = new Error('Conversión cancelada.');
+              abortErr.name = 'AbortError';
+              throw abortErr;
+            }
+            const channelCount = Math.min(2, decoded.numberOfChannels || 1);
+            const channels = [];
+            for (let ch = 0; ch < channelCount; ch++) {
+              channels.push(decoded.getChannelData(ch));
+            }
+            const wavBuffer = this.encodeWavFromChannels(channels, decoded.sampleRate);
+            const stem = this.sanitizeFilenameStem(title || file.name);
+            return {
+              blob: new Blob([wavBuffer], { type: 'audio/wav' }),
+              filename: `${stem}.wav`,
+              format: 'wav',
+              mode: 'local',
+              durationSec: Number(decoded.duration) || 0,
+            };
+          } catch (err) {
+            if (err && err.name === 'AbortError') throw err;
+            throw new Error(
+              'El navegador no pudo decodificar este códec de video en modo local. Cambia el formato a MP3 o M4A usando tu servidor Python.'
+            );
+          } finally {
+            try {
+              await audioCtx.close();
+            } catch (_ignore) {
+              // Ignorar al cerrar AudioContext
+            }
+          }
+        },
+
+        async convertViaPython(file, { baseUrl, token = '', format = 'mp3', title = '', signal, fetchImpl } = {}) {
+          VideoTranscriber.validateMediaFile(file);
+          const normalized = VideoTranscriber.normalizeBaseUrl(baseUrl);
+          const fmt = String(format || 'mp3').trim().toLowerCase();
+          if (!this.ALLOWED_SERVER_FORMATS.includes(fmt)) {
+            throw new Error('Formato de audio no permitido. Usa MP3, M4A o WAV.');
+          }
+
+          const formData = new FormData();
+          formData.append('file', file, file.name || 'video.mp4');
+          formData.append('output_format', fmt);
+
+          const headers = {};
+          if (token && token.trim()) {
+            headers['Authorization'] = `Bearer ${token.trim()}`;
+          }
+
+          const fn = fetchImpl || fetch;
+          let response;
+          try {
+            response = await fn(`${normalized}/convert-audio`, {
+              method: 'POST',
+              headers,
+              body: formData,
+              signal,
+            });
+          } catch (err) {
+            if (err && err.name === 'AbortError') throw err;
+            const netErr = new Error(VideoTranscriber._formatNetworkError(normalized));
+            netErr.isNetworkError = true;
+            throw netErr;
+          }
+
+          if (!response.ok) {
+            let serverDetail = '';
+            try {
+              const errJson = await response.json();
+              serverDetail = errJson && errJson.detail ? String(errJson.detail) : '';
+            } catch (_ignore) {
+              // Ignorar si no es JSON
+            }
+            if (response.status === 401 || response.status === 403) {
+              throw new Error(serverDetail || 'Acceso denegado (401/403). Revisa el token del servidor Python en Ajustes.');
+            }
+            if (response.status === 413) {
+              throw new Error(serverDetail || 'El video supera el tamaño máximo permitido por el servidor Python.');
+            }
+            if (response.status === 503) {
+              throw new Error(serverDetail || 'FFmpeg no está instalado en el servidor Python.');
+            }
+            throw new Error(serverDetail || `Error del servidor Python (HTTP ${response.status}).`);
+          }
+
+          const blob = await response.blob();
+          if (!blob || blob.size === 0) {
+            throw new Error('El servidor Python devolvió un archivo de audio vacío.');
+          }
+
+          const stem = this.sanitizeFilenameStem(title || file.name);
+          const typedBlob = blob.type
+            ? blob
+            : new Blob([blob], { type: this.MIME_BY_FORMAT[fmt] || 'application/octet-stream' });
+
+          return {
+            blob: typedBlob,
+            filename: `${stem}.${fmt}`,
+            format: fmt,
+            mode: 'python',
+            durationSec: 0,
+          };
+        },
+      };
+
+      /* -----------------------------------------------------------------------
+         CAPA 1D: FORMATEADOR DE TEXTO CON NOMBRES DIFERENCIADOS (TranscriptFormatter)
+         Permite diferenciar hablantes por nombre, renombrar en tiempo real,
+         reasignar párrafos y exportar texto plano o con marcas de tiempo.
+         ----------------------------------------------------------------------- */
+      const TranscriptFormatter = {
+        SPEAKER_PALETTE: ['#60a5fa', '#c084fc', '#34d399', '#fbbf24', '#f472b6', '#38bdf8', '#fb923c', '#a78bfa'],
+        MAX_SPEAKERS: 8,
+        DEFAULT_MALE_NAMES: ['Rikardo', 'Raul', 'Ike', 'Alexis'],
+        DEFAULT_FEMALE_NAMES: ['Luna', 'Ela'],
+        DEFAULT_SPEAKER_NAMES: ['Rikardo', 'Luna', 'Raul', 'Ike', 'Ela', 'Alexis'],
+
+        _KNOWN_FEMALE_NAMES: new Set([
+          'luna', 'ela', 'ana', 'laura', 'sofia', 'maria', 'carmen', 'elena',
+          'paula', 'valeria', 'camila', 'lucia', 'daniela', 'sara', 'clara',
+          'andrea', 'natalia', 'carolina', 'isabela', 'isabel', 'valentina',
+          'gabriela', 'mariana', 'claudia', 'patricia', 'rosa', 'diana', 'marta',
+          'alicia', 'julia', 'monica', 'veronica', 'silvia', 'beatriz', 'adriana',
+          'alejandra', 'fernanda', 'victoria', 'renata', 'regina', 'jimena',
+          'angela', 'teresa', 'raquel', 'irene', 'olga', 'eva', 'ines', 'noemi',
+          'rocio', 'pilar', 'belen', 'marisol', 'lourdes', 'lorena', 'esther',
+          'miriam', 'karen', 'jessica', 'melissa', 'vanessa', 'carla', 'nuria',
+          'alba', 'emma', 'mia', 'zoe', 'helena', 'sabina', 'paulina', 'paloma',
+        ]),
+
+        _KNOWN_MALE_NAMES: new Set([
+          'rikardo', 'raul', 'ike', 'alexis', 'carlos', 'juan', 'pedro', 'luis',
+          'diego', 'andres', 'miguel', 'jose', 'david', 'jorge', 'pablo', 'sergio',
+          'daniel', 'alejandro', 'fernando', 'ricardo', 'javier', 'manuel',
+          'antonio', 'francisco', 'hector', 'oscar', 'victor', 'mateo', 'santiago',
+          'sebastian', 'nicolas', 'tomas', 'gabriel', 'rafael', 'eduardo',
+          'roberto', 'alberto', 'alvaro', 'adrian', 'hugo', 'mario', 'ivan',
+          'ruben', 'martin', 'lucas', 'marcos', 'emilio', 'enrique', 'cesar',
+          'felipe', 'guillermo', 'julian', 'cristian', 'bruno', 'angel', 'leo',
+          'samuel', 'esteban', 'mauricio', 'rodrigo', 'camilo', 'fabian', 'gustavo',
+          'omar', 'ramon', 'arturo', 'armando', 'ignacio', 'borja', 'luca',
+        ]),
+
+        _stripAccentsLower(raw) {
+          return String(raw || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .trim();
+        },
+
+        inferGenderFromName(name) {
+          const cleaned = this._stripAccentsLower(name);
+          if (!cleaned) return 'male';
+          const tokens = cleaned
+            .split(/\s+/)
+            .map((t) => t.replace(/^[.,;:-]+|[.,;:-]+$/g, ''))
+            .filter(Boolean);
+          if (!tokens.length) return 'male';
+          if (['dra', 'sra', 'srta', 'dona'].includes(tokens[0])) return 'female';
+          if (['dr', 'sr', 'don'].includes(tokens[0])) return 'male';
+          const first = tokens[0];
+          if (this._KNOWN_FEMALE_NAMES.has(first)) return 'female';
+          if (this._KNOWN_MALE_NAMES.has(first)) return 'male';
+          if (first.length >= 3 && first.endsWith('a') && !['luca', 'joshua', 'borja', 'bautista', 'ezra'].includes(first)) {
+            return 'female';
+          }
+          return 'male';
+        },
+
+        pickRandomDefaultSpeaker({ preferredGender = '', excludeNames = [], fallbackNum = 1, rng = Math.random } = {}) {
+          const excluded = new Set((excludeNames || []).map((n) => this._stripAccentsLower(n)).filter(Boolean));
+          const availMale = this.DEFAULT_MALE_NAMES.filter((n) => !excluded.has(this._stripAccentsLower(n)));
+          const availFemale = this.DEFAULT_FEMALE_NAMES.filter((n) => !excluded.has(this._stripAccentsLower(n)));
+
+          const chooseFrom = (pool) => {
+            if (!pool.length) return null;
+            const rawVal = typeof rng === 'function' ? Number(rng()) : Math.random();
+            const safeVal = Number.isFinite(rawVal) ? Math.min(0.999999, Math.max(0, rawVal)) : 0;
+            return pool[Math.floor(safeVal * pool.length)];
+          };
+
+          let targetGender = preferredGender === 'male' || preferredGender === 'female' ? preferredGender : '';
+          if (!targetGender) {
+            if (availMale.length && availFemale.length) {
+              const rawVal = typeof rng === 'function' ? Number(rng()) : Math.random();
+              targetGender = rawVal < 0.5 ? 'male' : 'female';
+            } else {
+              targetGender = availFemale.length ? 'female' : 'male';
+            }
+          }
+
+          if (targetGender === 'female') {
+            const picked = chooseFrom(availFemale);
+            if (picked) return { name: picked, gender: 'female' };
+            const alt = chooseFrom(availMale);
+            if (alt) return { name: alt, gender: 'male' };
+          } else {
+            const picked = chooseFrom(availMale);
+            if (picked) return { name: picked, gender: 'male' };
+            const alt = chooseFrom(availFemale);
+            if (alt) return { name: alt, gender: 'female' };
+          }
+
+          return {
+            name: `Hablante ${fallbackNum}`,
+            gender: targetGender === 'female' ? 'female' : 'male',
+          };
+        },
+
+        parseSpeakerNames(raw) {
+          if (!raw || typeof raw !== 'string') return [];
+          const names = [];
+          const seen = new Set();
+          for (const part of raw.split(/[,;\n]+/)) {
+            const cleaned = part
+              .replace(/[\x00-\x1f\x7f]+/g, ' ')
+              .replace(/\s{2,}/g, ' ')
+              .trim()
+              .slice(0, 40);
+            if (cleaned && !seen.has(cleaned.toLowerCase())) {
+              names.push(cleaned);
+              seen.add(cleaned.toLowerCase());
+            }
+            if (names.length >= this.MAX_SPEAKERS) break;
+          }
+          return names;
+        },
+
+        formatTimestamp(seconds) {
+          const safe = Math.max(0, Math.floor(Number(seconds) || 0));
+          const hrs = Math.floor(safe / 3600);
+          const mins = Math.floor((safe % 3600) / 60);
+          const secs = safe % 60;
+          const pad = (n) => String(n).padStart(2, '0');
+          return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+        },
+
+        getSpeakerColor(index) {
+          return this.SPEAKER_PALETTE[index % this.SPEAKER_PALETTE.length];
+        },
+
+        normalizeTranscriptResult(
+          result,
+          { customTitle = '', customNamesRaw = '', differentiateSpeakers = true, rng = Math.random } = {}
+        ) {
+          const customNames = this.parseSpeakerNames(customNamesRaw);
+          const title = (customTitle || (result && result.title) || 'Video transcrito').trim();
+          const rawSegments = Array.isArray(result && result.segments) ? result.segments : [];
+          const rawSpeakers = Array.isArray(result && result.speakers) ? result.speakers : [];
+
+          const usedNames = [...customNames];
+          const firstRand = typeof rng === 'function' ? Number(rng()) : Math.random();
+          const genderCycle = firstRand < 0.5 ? ['male', 'female'] : ['female', 'male'];
+          let autoPickCount = 0;
+
+          const resolveSpeakerNameAndGender = (slotIdx, incomingNameRaw, incomingGenderRaw) => {
+            const incomingName = typeof incomingNameRaw === 'string' ? incomingNameRaw.trim() : '';
+            const isGeneric = !incomingName || /^Hablante\s+\d+$/i.test(incomingName);
+            const explicitGender =
+              incomingGenderRaw === 'male' || incomingGenderRaw === 'female' ? incomingGenderRaw : '';
+
+            if (customNames[slotIdx]) {
+              const name = customNames[slotIdx].slice(0, 40);
+              return { name, gender: this.inferGenderFromName(name) };
+            }
+            if (!isGeneric) {
+              const name = incomingName.slice(0, 40);
+              usedNames.push(name);
+              return { name, gender: explicitGender || this.inferGenderFromName(name) };
+            }
+            const preferred = explicitGender || genderCycle[autoPickCount % 2];
+            autoPickCount += 1;
+            const picked = this.pickRandomDefaultSpeaker({
+              preferredGender: preferred,
+              excludeNames: usedNames,
+              fallbackNum: slotIdx + 1,
+              rng,
+            });
+            usedNames.push(picked.name);
+            return picked;
+          };
+
+          let segments = [];
+          let speakers = [];
+
+          if (rawSegments.length > 0) {
+            const speakerMap = new Map();
+            rawSpeakers.forEach((sp, idx) => {
+              const id = String(sp.id || `S${idx + 1}`);
+              const resolved = resolveSpeakerNameAndGender(idx, sp.name, sp.gender);
+              speakerMap.set(id, {
+                id,
+                name: resolved.name,
+                gender: resolved.gender,
+                color: this.getSpeakerColor(speakerMap.size),
+              });
+            });
+
+            segments = rawSegments
+              .map((seg, idx) => {
+                const text = String(seg.text || '').trim();
+                if (!text) return null;
+                const spId = String(seg.speakerId || 'S1');
+                if (!speakerMap.has(spId)) {
+                  const pos = speakerMap.size;
+                  const resolved = resolveSpeakerNameAndGender(pos, seg.speaker, seg.speakerGender);
+                  speakerMap.set(spId, {
+                    id: spId,
+                    name: resolved.name,
+                    gender: resolved.gender,
+                    color: this.getSpeakerColor(pos),
+                  });
+                }
+                return {
+                  id: idx,
+                  speakerId: spId,
+                  start: Number(seg.start) || 0,
+                  end: Number(seg.end) || 0,
+                  text,
+                };
+              })
+              .filter(Boolean);
+
+            speakers = Array.from(speakerMap.values());
+          } else {
+            const fallbackText = String((result && (result.plainText || result.text)) || '').trim();
+            const chunks = fallbackText
+              .split(/\n{2,}|(?<=[.!?])\s+/)
+              .map((p) => p.trim())
+              .filter(Boolean);
+            const speakerCount = differentiateSpeakers
+              ? Math.max(1, Math.min(this.MAX_SPEAKERS, customNames.length || (chunks.length > 1 ? 2 : 1)))
+              : 1;
+            for (let i = 0; i < speakerCount; i++) {
+              const resolved = resolveSpeakerNameAndGender(i, '', '');
+              speakers.push({
+                id: `S${i + 1}`,
+                name: resolved.name,
+                gender: resolved.gender,
+                color: this.getSpeakerColor(i),
+              });
+            }
+            segments = chunks.map((text, idx) => ({
+              id: idx,
+              speakerId: speakers[idx % speakerCount].id,
+              start: idx * 5,
+              end: (idx + 1) * 5,
+              text,
+            }));
+          }
+
+          // Garantizar que los nombres personalizados adicionales queden disponibles para reasignar
+          if (differentiateSpeakers && customNames.length > speakers.length) {
+            for (let i = speakers.length; i < Math.min(customNames.length, this.MAX_SPEAKERS); i++) {
+              speakers.push({
+                id: `S${i + 1}`,
+                name: customNames[i],
+                gender: this.inferGenderFromName(customNames[i]),
+                color: this.getSpeakerColor(i),
+              });
+            }
+          }
+
+          return {
+            title,
+            language: (result && result.language) || 'es',
+            duration: Number(result && result.duration) || 0,
+            differentiateSpeakers: Boolean(differentiateSpeakers),
+            includeTimestamps: false,
+            speakers,
+            segments,
+          };
+        },
+
+        mergeAdjacentTurns(segments) {
+          const turns = [];
+          (segments || []).forEach((seg, idx) => {
+            const prev = turns[turns.length - 1];
+            if (prev && prev.speakerId === seg.speakerId) {
+              prev.text = `${prev.text} ${seg.text}`.trim();
+              prev.end = seg.end;
+              prev.segmentIndices.push(idx);
+            } else {
+              turns.push({
+                speakerId: seg.speakerId,
+                start: seg.start,
+                end: seg.end,
+                text: seg.text,
+                segmentIndices: [idx],
+              });
+            }
+          });
+          return turns;
+        },
+
+        formatAsText(state) {
+          if (!state || !Array.isArray(state.segments) || state.segments.length === 0) return '';
+          const nameById = new Map();
+          (state.speakers || []).forEach((sp, idx) => {
+            const clean = String(sp.name || '').replace(/[\x00-\x1f\x7f]+/g, ' ').trim();
+            nameById.set(sp.id, clean || `Hablante ${idx + 1}`);
+          });
+
+          if (!state.differentiateSpeakers) {
+            if (state.includeTimestamps) {
+              return state.segments
+                .map((seg) => `[${this.formatTimestamp(seg.start)}] ${seg.text}`)
+                .join('\n\n');
+            }
+            return state.segments.map((seg) => seg.text).join(' ').trim();
+          }
+
+          const turns = this.mergeAdjacentTurns(state.segments);
+          return turns
+            .map((turn) => {
+              const name = nameById.get(turn.speakerId) || 'Hablante';
+              const prefix = state.includeTimestamps ? `[${this.formatTimestamp(turn.start)}] ` : '';
+              return `${prefix}${name}: ${turn.text}`;
+            })
+            .join('\n\n')
+            .trim();
+        },
+
+        renameSpeaker(speakers, speakerId, rawName) {
+          const sanitized = String(rawName || '')
+            .replace(/[\x00-\x1f\x7f]+/g, ' ')
+            .slice(0, 40);
+          return (speakers || []).map((sp) => {
+            if (sp.id !== speakerId) return sp;
+            const trimmed = sanitized.trim();
+            const inferred = trimmed ? this.inferGenderFromName(trimmed) : sp.gender || 'male';
+            return { ...sp, name: sanitized, gender: inferred };
+          });
+        },
+
+        toggleSpeakerGender(speakers, speakerId) {
+          return (speakers || []).map((sp) => {
+            if (sp.id !== speakerId) return sp;
+            const nextGender = sp.gender === 'female' ? 'male' : 'female';
+            return { ...sp, gender: nextGender };
+          });
+        },
+
+        addSpeaker(speakers, rng = Math.random) {
+          const list = Array.isArray(speakers) ? [...speakers] : [];
+          if (list.length >= this.MAX_SPEAKERS) return list;
+          const nextNum = list.length + 1;
+          const existingNames = list.map((s) => s.name);
+          const maleCount = list.filter((s) => s.gender !== 'female').length;
+          const femaleCount = list.filter((s) => s.gender === 'female').length;
+          const preferredGender = femaleCount < maleCount ? 'female' : 'male';
+          const picked = this.pickRandomDefaultSpeaker({
+            preferredGender,
+            excludeNames: existingNames,
+            fallbackNum: nextNum,
+            rng,
+          });
+          list.push({
+            id: `S${nextNum}`,
+            name: picked.name,
+            gender: picked.gender,
+            color: this.getSpeakerColor(list.length),
+          });
+          return list;
+        },
+
+        cycleTurnSpeaker(segments, speakers, segmentIndices) {
+          if (!Array.isArray(speakers) || speakers.length < 2 || !Array.isArray(segmentIndices) || !segmentIndices.length) {
+            return segments;
+          }
+          const firstSeg = segments[segmentIndices[0]];
+          if (!firstSeg) return segments;
+          const currIdx = speakers.findIndex((s) => s.id === firstSeg.speakerId);
+          const nextSpeaker = speakers[(currIdx + 1) % speakers.length];
+          const indexSet = new Set(segmentIndices);
+          return segments.map((seg, idx) => (indexSet.has(idx) ? { ...seg, speakerId: nextSpeaker.id } : seg));
         },
       };
 
@@ -2434,6 +4003,79 @@
           return this.voices;
         }
 
+        static classifyVoiceGender(voiceName) {
+          const low = String(voiceName || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase();
+          if (!low) return 'unknown';
+          if (
+            /\b(female|mujer|femenin|paulina|monica|helena|laura|sabina|paloma|marisol|sofia|elena|lucia|carmen|camila|valentina|salome|dalia|elvira|tania|andrea|ximena|luna|ela|samantha|victoria|karen|flo|sandy|shelley|grandma)\b/.test(
+              low
+            )
+          ) {
+            return 'female';
+          }
+          if (
+            /\b(male|hombre|masculin|jorge|diego|carlos|raul|pablo|alvaro|alonso|enrique|juan|andres|gonzalo|tomas|emilio|sergio|mateo|rodrigo|santiago|miguel|daniel|rikardo|ike|alexis|eddy|reed|rocko|grandpa)\b/.test(
+              low
+            )
+          ) {
+            return 'male';
+          }
+          return 'unknown';
+        }
+
+        static selectVoiceForSpeaker(voicesList, { voiceURI = '', speakerIndex = 0, speakerGender = '' } = {}) {
+          const voices = Array.isArray(voicesList) ? voicesList : [];
+          const safeIdx = Number.isInteger(speakerIndex) && speakerIndex >= 0 ? speakerIndex : 0;
+          const primaryVoice =
+            voices.find((v) => v.voiceURI === voiceURI) ||
+            voices.find((v) => (v.lang || '').toLowerCase().startsWith('es')) ||
+            voices[0] ||
+            null;
+
+          const spanishVoices = voices.filter((v) => (v.lang || '').toLowerCase().startsWith('es'));
+          const candidatePool = spanishVoices.length ? spanishVoices : voices;
+
+          if (speakerGender === 'male' || speakerGender === 'female') {
+            const matchedByGender = candidatePool.filter(
+              (v) => NativeTTSEngine.classifyVoiceGender(v.name) === speakerGender
+            );
+            const pitchPalette = speakerGender === 'male' ? [0.86, 0.78, 0.92, 0.82] : [1.14, 1.22, 1.08, 1.18];
+            const pitch = pitchPalette[safeIdx % pitchPalette.length];
+
+            if (matchedByGender.length > 0) {
+              return {
+                voice: matchedByGender[safeIdx % matchedByGender.length],
+                pitch,
+              };
+            }
+            if (candidatePool.length > 1) {
+              const offset = speakerGender === 'female' ? 1 : 0;
+              return {
+                voice: candidatePool[(safeIdx + offset) % candidatePool.length],
+                pitch,
+              };
+            }
+            return { voice: primaryVoice, pitch };
+          }
+
+          const neutralPalette = [1.0, 0.88, 1.12, 0.94, 1.07, 0.84, 1.16, 0.96];
+          let chosenVoice = primaryVoice;
+          if (safeIdx > 0 && spanishVoices.length > 1) {
+            const primaryPos = Math.max(
+              0,
+              spanishVoices.findIndex((v) => primaryVoice && v.voiceURI === primaryVoice.voiceURI)
+            );
+            chosenVoice = spanishVoices[(primaryPos + safeIdx) % spanishVoices.length];
+          }
+          return {
+            voice: chosenVoice,
+            pitch: neutralPalette[safeIdx % neutralPalette.length],
+          };
+        }
+
         speakChunk(text, options = {}) {
           if (!this.synth || typeof globalScope.SpeechSynthesisUtterance === 'undefined') {
             if (options.onError) {
@@ -2446,14 +4088,13 @@
 
           const utterance = new globalScope.SpeechSynthesisUtterance(text);
           utterance.rate = options.rate || 1.25;
-          utterance.pitch = 1;
-
           const voices = this.getVoices();
-          const chosenVoice =
-            voices.find((v) => v.voiceURI === options.voiceURI) ||
-            voices.find((v) => (v.lang || '').toLowerCase().startsWith('es')) ||
-            voices[0] ||
-            null;
+          const { voice: chosenVoice, pitch } = NativeTTSEngine.selectVoiceForSpeaker(voices, {
+            voiceURI: options.voiceURI,
+            speakerIndex: options.speakerIndex,
+            speakerGender: options.speakerGender,
+          });
+          utterance.pitch = pitch;
 
           if (chosenVoice) {
             utterance.voice = chosenVoice;
@@ -2516,9 +4157,10 @@
        * Motor B — Adaptador Neural en la nube (opcional, Blob + <audio> + Media Session + MP3)
        */
       class NeuralTTSEngine extends BaseTTSEngine {
-        constructor(audioElement) {
+        constructor(audioElement, audioCacheLookup = null) {
           super();
           this.audio = audioElement || (typeof document !== 'undefined' ? document.createElement('audio') : null);
+          this.audioCacheLookup = typeof audioCacheLookup === 'function' ? audioCacheLookup : null;
           this.config = {
             provider: 'openai',
             customUrl: '',
@@ -2531,6 +4173,10 @@
           this.lastBlob = null;
           this.lastChunkText = '';
           this._mediaHandlers = null;
+        }
+
+        setAudioCacheLookup(fn) {
+          this.audioCacheLookup = typeof fn === 'function' ? fn : null;
         }
 
         configure(cfg) {
@@ -2559,7 +4205,20 @@
           return 'https://api.openai.com/v1/audio/speech';
         }
 
-        async fetchChunkBlob(text, rate = 1.25, externalSignal = null) {
+        static selectVoiceForSpeaker(defaultVoice, { speakerIndex = 0, speakerGender = '' } = {}) {
+          const safeIdx = Number.isInteger(speakerIndex) && speakerIndex >= 0 ? speakerIndex : 0;
+          if (speakerGender === 'male') {
+            const maleVoices = ['onyx', 'echo', 'fable'];
+            return maleVoices[safeIdx % maleVoices.length];
+          }
+          if (speakerGender === 'female') {
+            const femaleVoices = ['nova', 'shimmer', 'alloy'];
+            return femaleVoices[safeIdx % femaleVoices.length];
+          }
+          return (defaultVoice || 'nova').trim();
+        }
+
+        async fetchChunkBlob(text, rate = 1.25, externalSignal = null, speakerOptions = {}) {
           const endpoint = this.getEndpointUrl();
           const apiKey = (this.config.apiKey || '').trim();
 
@@ -2577,6 +4236,8 @@
             headers.Authorization = `Bearer ${apiKey}`;
           }
 
+          const resolvedVoice = NeuralTTSEngine.selectVoiceForSpeaker(this.config.voice, speakerOptions);
+
           let response;
           try {
             response = await fetch(endpoint, {
@@ -2584,7 +4245,7 @@
               headers,
               body: JSON.stringify({
                 model: (this.config.model || 'tts-1').trim(),
-                voice: (this.config.voice || 'nova').trim(),
+                voice: resolvedVoice,
                 input: text,
                 response_format: 'mp3',
                 speed: Math.min(4.0, Math.max(0.25, Number(rate) || 1.25)),
@@ -2620,7 +4281,20 @@
           this.abortController = controller;
 
           try {
-            const blob = await this.fetchChunkBlob(text, 1.0, controller.signal);
+            let blob = null;
+            if (this.audioCacheLookup && options.docId && Number.isInteger(options.chunkIndex)) {
+              try {
+                blob = await this.audioCacheLookup(options.docId, options.chunkIndex);
+              } catch (_cacheErr) {
+                blob = null;
+              }
+            }
+            if (!blob) {
+              blob = await this.fetchChunkBlob(text, 1.0, controller.signal, {
+                speakerIndex: options.speakerIndex,
+                speakerGender: options.speakerGender,
+              });
+            }
             if (controller.signal.aborted) return;
 
             this.lastBlob = blob;
@@ -2982,6 +4656,49 @@
           this._speakFromCurrentIndex();
         }
 
+        static detectSpeakerName(chunkText) {
+          if (!chunkText || typeof chunkText !== 'string') return '';
+          const match = chunkText.trim().match(/^(?:\[\d{1,2}:\d{2}(?::\d{2})?\]\s*)?([A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚáéíóúÑñ .'-]{1,32}):\s+/);
+          if (!match) return '';
+          const candidate = match[1].trim();
+          return candidate.split(/\s+/).length <= 4 ? candidate.toLowerCase() : '';
+        }
+
+        getSpeakerProfileForChunk(chunkIndex) {
+          if (!this.activeDoc || !Array.isArray(this.activeDoc.chunks)) {
+            return { speakerIndex: 0, speakerName: '', speakerGender: '' };
+          }
+          const seen = new Map();
+          let activeSpeaker = '';
+          for (let i = 0; i <= chunkIndex && i < this.activeDoc.chunks.length; i++) {
+            const detected = PlayerController.detectSpeakerName(this.activeDoc.chunks[i]);
+            if (detected) {
+              activeSpeaker = detected;
+              if (!seen.has(detected)) {
+                seen.set(detected, seen.size);
+              }
+            }
+          }
+          if (!activeSpeaker || !seen.has(activeSpeaker)) {
+            return { speakerIndex: 0, speakerName: '', speakerGender: '' };
+          }
+          const speakerGenders = this.activeDoc.speakerGenders || {};
+          const explicit = speakerGenders[activeSpeaker];
+          const speakerGender =
+            explicit === 'male' || explicit === 'female'
+              ? explicit
+              : TranscriptFormatter.inferGenderFromName(activeSpeaker);
+          return {
+            speakerIndex: seen.get(activeSpeaker),
+            speakerName: activeSpeaker,
+            speakerGender,
+          };
+        }
+
+        getSpeakerIndexForChunk(chunkIndex) {
+          return this.getSpeakerProfileForChunk(chunkIndex).speakerIndex;
+        }
+
         _speakFromCurrentIndex() {
           if (!this.activeDoc || this.currentChunkIndex >= this.activeDoc.chunks.length) {
             this.status = 'idle';
@@ -2993,6 +4710,7 @@
 
           const mySession = this._bumpSession();
           const chunkText = this.activeDoc.chunks[this.currentChunkIndex];
+          const { speakerIndex, speakerGender } = this.getSpeakerProfileForChunk(this.currentChunkIndex);
           this.chunkElapsedSec = 0;
           this.status = this.engineType === 'neural' ? 'loading' : 'playing';
           this._acquireWakeLock();
@@ -3002,6 +4720,10 @@
           engine.speakChunk(chunkText, {
             rate: this.rate,
             voiceURI: this.nativeVoiceURI,
+            docId: this.activeDoc.id,
+            chunkIndex: this.currentChunkIndex,
+            speakerIndex,
+            speakerGender,
             meta: {
               title: this.activeDoc.title,
               subtitle: `Fragmento ${this.currentChunkIndex + 1} de ${this.activeDoc.chunks.length}`,
@@ -3106,10 +4828,191 @@
       }
 
       /* -----------------------------------------------------------------------
+         CAPA 3B: GESTOR DE NOTAS CON MARCA DE MINUTO Y SEGUNDO (AnnotationManager)
+         ----------------------------------------------------------------------- */
+      const AnnotationManager = {
+        MAX_NOTE_LENGTH: 500,
+
+        formatTimestamp(totalSeconds) {
+          const safe = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+          const hrs = Math.floor(safe / 3600);
+          const mins = Math.floor((safe % 3600) / 60);
+          const secs = safe % 60;
+          const pad = (n) => String(n).padStart(2, '0');
+          return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+        },
+
+        createAnnotation({ text, chunkIndex = 0, timestampSec = 0, chunkSnippet = '', id = null, createdAt = null } = {}) {
+          const cleaned = String(text || '')
+            .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]+/g, ' ')
+            .replace(/\s{2,}/g, ' ')
+            .trim()
+            .slice(0, this.MAX_NOTE_LENGTH);
+          if (!cleaned) {
+            throw new Error('Escribe primero el texto de tu nota.');
+          }
+          const safeChunkIdx = Math.max(0, Math.floor(Number(chunkIndex) || 0));
+          const safeSec = Math.max(0, Math.floor(Number(timestampSec) || 0));
+          const snippet = String(chunkSnippet || '').replace(/\s+/g, ' ').trim().slice(0, 110);
+          return {
+            id: id || `note_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            text: cleaned,
+            chunkIndex: safeChunkIdx,
+            timestampSec: safeSec,
+            timestampFormatted: this.formatTimestamp(safeSec),
+            chunkSnippet: snippet,
+            createdAt: Number(createdAt) || Date.now(),
+          };
+        },
+
+        addAnnotation(existingList, annotation) {
+          const list = Array.isArray(existingList) ? [...existingList] : [];
+          list.push(annotation);
+          return list.sort((a, b) => {
+            if (a.timestampSec !== b.timestampSec) return a.timestampSec - b.timestampSec;
+            return (a.createdAt || 0) - (b.createdAt || 0);
+          });
+        },
+
+        removeAnnotation(existingList, annotationId) {
+          return (Array.isArray(existingList) ? existingList : []).filter((item) => item.id !== annotationId);
+        },
+
+        formatForExport(docTitle, existingList) {
+          const list = Array.isArray(existingList) ? existingList : [];
+          if (!list.length) return '';
+          const header = `Notas — ${(docTitle || 'Documento').trim()}`;
+          const lines = list.map((item) => `[${item.timestampFormatted || this.formatTimestamp(item.timestampSec)}] ${item.text}`);
+          return `${header}\n\n${lines.join('\n')}`;
+        },
+      };
+
+      /* -----------------------------------------------------------------------
+         CAPA 3C: CACHÉ COMPLETA SIN INTERNET (OfflineCacheManager)
+         Guarda el documento completo en IndexedDB persistente, cachea la app
+         en Cache API y precarga todos los fragmentos MP3 si se usa Voz Neural.
+         ----------------------------------------------------------------------- */
+      const OfflineCacheManager = {
+        APP_CACHE_NAME: 'cantos-de-sirena-offline-v1',
+        APP_URLS: ['./', './index.html', './manifest.webmanifest'],
+        CDN_URLS: ['https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js'],
+
+        async prepareDocumentOffline({
+          doc,
+          engineType = 'native',
+          storage,
+          neuralEngine = null,
+          cachesRef = typeof caches !== 'undefined' ? caches : null,
+          navigatorRef = typeof navigator !== 'undefined' ? navigator : null,
+          onProgress = null,
+        } = {}) {
+          if (!doc || !Array.isArray(doc.chunks) || doc.chunks.length === 0) {
+            throw new Error('Carga primero un archivo o texto antes de guardarlo sin internet.');
+          }
+          if (!storage) {
+            throw new Error('Almacenamiento local no disponible.');
+          }
+
+          let persistedStorage = false;
+          try {
+            if (navigatorRef && navigatorRef.storage && typeof navigatorRef.storage.persist === 'function') {
+              persistedStorage = Boolean(await navigatorRef.storage.persist());
+            }
+          } catch (_err) {
+            persistedStorage = false;
+          }
+
+          let appCached = false;
+          try {
+            if (cachesRef && typeof cachesRef.open === 'function') {
+              const cache = await cachesRef.open(this.APP_CACHE_NAME);
+              await Promise.allSettled(this.APP_URLS.map((u) => cache.add(u)));
+              if (typeof fetch === 'function') {
+                await Promise.allSettled(
+                  this.CDN_URLS.map((u) =>
+                    fetch(u, { mode: 'cors' })
+                      .then((res) => (res && res.ok ? cache.put(u, res) : null))
+                      .catch(() => null)
+                  )
+                );
+              }
+              appCached = true;
+            }
+            if (navigatorRef && navigatorRef.serviceWorker && navigatorRef.serviceWorker.controller) {
+              navigatorRef.serviceWorker.controller.postMessage({ type: 'PRECACHE_APP' });
+            }
+          } catch (_err) {
+            appCached = false;
+          }
+
+          // Asegurar que el documento completo esté guardado en IndexedDB
+          const updatedDoc = {
+            ...doc,
+            offlineReady: true,
+            offlineSavedAt: Date.now(),
+            offlineMode: engineType === 'neural' ? 'neural' : 'native',
+          };
+          await storage.saveDocument(updatedDoc);
+
+          let cachedAudioChunks = 0;
+          if (engineType === 'neural' && neuralEngine && typeof neuralEngine.fetchChunkBlob === 'function') {
+            const total = doc.chunks.length;
+            const speakerGenders = doc.speakerGenders || {};
+            const seenSpeakers = new Map();
+            let activeSpeaker = '';
+
+            for (let i = 0; i < total; i++) {
+              const detected = PlayerController.detectSpeakerName(doc.chunks[i]);
+              if (detected) {
+                activeSpeaker = detected;
+                if (!seenSpeakers.has(detected)) seenSpeakers.set(detected, seenSpeakers.size);
+              }
+              const speakerIndex = activeSpeaker && seenSpeakers.has(activeSpeaker) ? seenSpeakers.get(activeSpeaker) : 0;
+              const speakerGender = activeSpeaker
+                ? (speakerGenders[activeSpeaker] || TranscriptFormatter.inferGenderFromName(activeSpeaker))
+                : '';
+
+              if (typeof onProgress === 'function') {
+                onProgress(i + 1, total);
+              }
+
+              const existing = await storage.getOfflineAudioChunk(doc.id, i);
+              if (existing) {
+                cachedAudioChunks += 1;
+                continue;
+              }
+              const blob = await neuralEngine.fetchChunkBlob(doc.chunks[i], 1.0, null, {
+                speakerIndex,
+                speakerGender,
+              });
+              await storage.saveOfflineAudioChunk(doc.id, i, blob);
+              cachedAudioChunks += 1;
+            }
+          }
+
+          await storage.markDocumentOfflineReady(doc.id, {
+            offlineReady: true,
+            offlineSavedAt: updatedDoc.offlineSavedAt,
+            offlineMode: updatedDoc.offlineMode,
+            offlineAudioCount: cachedAudioChunks,
+          });
+
+          return {
+            offlineReady: true,
+            totalChunks: doc.chunks.length,
+            cachedAudioChunks,
+            offlineMode: updatedDoc.offlineMode,
+            persistedStorage,
+            appCached,
+          };
+        },
+      };
+
+      /* -----------------------------------------------------------------------
          CAPA 4: PERSISTENCIA LOCAL EN INDEXEDDB (StorageRepository)
          ----------------------------------------------------------------------- */
       class StorageRepository {
-        constructor(dbName = 'CantosDeSirenaDB', version = 1) {
+        constructor(dbName = 'CantosDeSirenaDB', version = 2) {
           this.dbName = dbName;
           this.version = version;
           this.db = null;
@@ -3132,6 +5035,10 @@
               }
               if (!db.objectStoreNames.contains('preferences')) {
                 db.createObjectStore('preferences', { keyPath: 'key' });
+              }
+              if (!db.objectStoreNames.contains('offlineAudio')) {
+                const audioStore = db.createObjectStore('offlineAudio', { keyPath: 'cacheKey' });
+                audioStore.createIndex('docId', 'docId', { unique: false });
               }
             };
 
@@ -3188,14 +5095,104 @@
           });
         }
 
-        async deleteDocument(docId) {
+        async updateDocumentAnnotations(docId, annotations) {
           const db = await this.init();
           return new Promise((resolve, reject) => {
+            const tx = db.transaction('documents', 'readwrite');
+            const store = tx.objectStore('documents');
+            const getReq = store.get(docId);
+            getReq.onsuccess = () => {
+              const record = getReq.result;
+              if (record) {
+                record.annotations = Array.isArray(annotations) ? annotations : [];
+                record.updatedAt = Date.now();
+                store.put(record);
+              }
+            };
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        }
+
+        async markDocumentOfflineReady(docId, meta = {}) {
+          const db = await this.init();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction('documents', 'readwrite');
+            const store = tx.objectStore('documents');
+            const getReq = store.get(docId);
+            getReq.onsuccess = () => {
+              const record = getReq.result;
+              if (record) {
+                record.offlineReady = Boolean(meta.offlineReady !== false);
+                record.offlineSavedAt = meta.offlineSavedAt || Date.now();
+                record.offlineMode = meta.offlineMode || 'native';
+                record.offlineAudioCount = Number(meta.offlineAudioCount) || 0;
+                record.updatedAt = Date.now();
+                store.put(record);
+              }
+            };
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        }
+
+        async saveOfflineAudioChunk(docId, chunkIndex, blob) {
+          const db = await this.init();
+          const cacheKey = `${docId}::${chunkIndex}`;
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction('offlineAudio', 'readwrite');
+            tx.objectStore('offlineAudio').put({
+              cacheKey,
+              docId,
+              chunkIndex,
+              blob,
+              savedAt: Date.now(),
+            });
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        }
+
+        async getOfflineAudioChunk(docId, chunkIndex) {
+          const db = await this.init();
+          const cacheKey = `${docId}::${chunkIndex}`;
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction('offlineAudio', 'readonly');
+            const req = tx.objectStore('offlineAudio').get(cacheKey);
+            req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+            req.onerror = () => reject(req.error);
+          });
+        }
+
+        async deleteOfflineAudioForDoc(docId) {
+          const db = await this.init();
+          if (!db.objectStoreNames.contains('offlineAudio')) return;
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction('offlineAudio', 'readwrite');
+            const store = tx.objectStore('offlineAudio');
+            const idx = store.index('docId');
+            const req = idx.openCursor(IDBKeyRange.only(docId));
+            req.onsuccess = (event) => {
+              const cursor = event.target.result;
+              if (cursor) {
+                cursor.delete();
+                cursor.continue();
+              }
+            };
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        }
+
+        async deleteDocument(docId) {
+          const db = await this.init();
+          await new Promise((resolve, reject) => {
             const tx = db.transaction('documents', 'readwrite');
             tx.objectStore('documents').delete(docId);
             tx.oncomplete = () => resolve();
             tx.onerror = () => reject(tx.error);
           });
+          await this.deleteOfflineAudioForDoc(docId).catch(() => {});
         }
 
         async getPreferences() {
@@ -3250,15 +5247,24 @@
         constructor() {
           this.storage = new StorageRepository();
           this.nativeEngine = new NativeTTSEngine();
-          this.neuralEngine = new NeuralTTSEngine(document.getElementById('neuralAudioElement'));
+          this.neuralEngine = new NeuralTTSEngine(
+            document.getElementById('neuralAudioElement'),
+            (docId, chunkIdx) => this.storage.getOfflineAudioChunk(docId, chunkIdx)
+          );
           this.documents = [];
           this.prefs = null;
           this.pendingDeleteId = null;
           this.selectedVideoFile = null;
           this.videoAbortController = null;
+          this.convertedAudio = null;
+          this.convertedTextState = null;
           this.toastTimer = null;
           this.lastRenderedDocId = null;
           this.lastActiveTranscriptIdx = -1;
+          this.capturedNoteMoment = null;
+          this.isPreparingOffline = false;
+          this.deferredInstallPrompt = null;
+          this.isIosDevice = typeof navigator !== 'undefined' && /iphone|ipad|ipod/i.test(navigator.userAgent || '');
 
           this.player = new PlayerController({
             nativeEngine: this.nativeEngine,
@@ -3276,8 +5282,10 @@
         cacheDom() {
           this.el = {
             activeEngineLabel: document.getElementById('activeEngineLabel'),
+            installAppBtn: document.getElementById('installAppBtn'),
             pocketModeBtn: document.getElementById('pocketModeBtn'),
             settingsBtn: document.getElementById('settingsBtn'),
+            offlineBanner: document.getElementById('offlineBanner'),
 
             playerTitle: document.getElementById('playerTitle'),
             playerSubtitle: document.getElementById('playerSubtitle'),
@@ -3297,6 +5305,21 @@
             speedBtn: document.getElementById('speedBtn'),
             transcriptToggleBtn: document.getElementById('transcriptToggleBtn'),
             currentChunkPreview: document.getElementById('currentChunkPreview'),
+            offlinePrepareBar: document.getElementById('offlinePrepareBar'),
+            offlinePrepareTitle: document.getElementById('offlinePrepareTitle'),
+            offlinePrepareSub: document.getElementById('offlinePrepareSub'),
+            offlinePrepareBtn: document.getElementById('offlinePrepareBtn'),
+            offlinePrepareBtnLabel: document.getElementById('offlinePrepareBtnLabel'),
+            annotationsSection: document.getElementById('annotationsSection'),
+            annotationsCount: document.getElementById('annotationsCount'),
+            copyAnnotationsBtn: document.getElementById('copyAnnotationsBtn'),
+            annotationForm: document.getElementById('annotationForm'),
+            annotationTimeBtn: document.getElementById('annotationTimeBtn'),
+            annotationInput: document.getElementById('annotationInput'),
+            saveAnnotationBtn: document.getElementById('saveAnnotationBtn'),
+            annotationHint: document.getElementById('annotationHint'),
+            annotationsList: document.getElementById('annotationsList'),
+            annotationsEmpty: document.getElementById('annotationsEmpty'),
             transcriptDrawer: document.getElementById('transcriptDrawer'),
             transcriptList: document.getElementById('transcriptList'),
 
@@ -3321,14 +5344,40 @@
             videoEndpointPreview: document.getElementById('videoEndpointPreview'),
             configurePythonBtn: document.getElementById('configurePythonBtn'),
             videoForm: document.getElementById('videoForm'),
+            videoSourceLinkBtn: document.getElementById('videoSourceLinkBtn'),
+            videoSourceFileBtn: document.getElementById('videoSourceFileBtn'),
+            videoLinkBox: document.getElementById('videoLinkBox'),
+            videoUrlInput: document.getElementById('videoUrlInput'),
             videoDropzone: document.getElementById('videoDropzone'),
             videoFileInput: document.getElementById('videoFileInput'),
             selectVideoBtn: document.getElementById('selectVideoBtn'),
             selectedVideoSummary: document.getElementById('selectedVideoSummary'),
             videoTitleInput: document.getElementById('videoTitleInput'),
             videoLangSelect: document.getElementById('videoLangSelect'),
+            videoDiarizeCheckbox: document.getElementById('videoDiarizeCheckbox'),
+            videoSpeakerNamesGroup: document.getElementById('videoSpeakerNamesGroup'),
+            videoSpeakerNamesInput: document.getElementById('videoSpeakerNamesInput'),
+            videoAudioFormatGroup: document.getElementById('videoAudioFormatGroup'),
+            videoAudioFormatSelect: document.getElementById('videoAudioFormatSelect'),
             cancelVideoBtn: document.getElementById('cancelVideoBtn'),
+            convertAudioBtn: document.getElementById('convertAudioBtn'),
             transcribeVideoBtn: document.getElementById('transcribeVideoBtn'),
+            convertedAudioCard: document.getElementById('convertedAudioCard'),
+            convertedAudioTitle: document.getElementById('convertedAudioTitle'),
+            convertedAudioMeta: document.getElementById('convertedAudioMeta'),
+            convertedAudioPlayer: document.getElementById('convertedAudioPlayer'),
+            downloadConvertedAudioBtn: document.getElementById('downloadConvertedAudioBtn'),
+            convertedTextCard: document.getElementById('convertedTextCard'),
+            convertedTextTitle: document.getElementById('convertedTextTitle'),
+            convertedTextMeta: document.getElementById('convertedTextMeta'),
+            showTimestampsCheckbox: document.getElementById('showTimestampsCheckbox'),
+            speakerEditorBar: document.getElementById('speakerEditorBar'),
+            speakerChipsList: document.getElementById('speakerChipsList'),
+            addSpeakerBtn: document.getElementById('addSpeakerBtn'),
+            convertedTextDialogue: document.getElementById('convertedTextDialogue'),
+            copyConvertedTextBtn: document.getElementById('copyConvertedTextBtn'),
+            downloadConvertedTextBtn: document.getElementById('downloadConvertedTextBtn'),
+            saveTextAsNoteBtn: document.getElementById('saveTextAsNoteBtn'),
             uploadAlert: document.getElementById('uploadAlert'),
             uploadAlertText: document.getElementById('uploadAlertText'),
 
@@ -3366,6 +5415,10 @@
             cancelDeleteBtn: document.getElementById('cancelDeleteBtn'),
             confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
 
+            iosInstallModal: document.getElementById('iosInstallModal'),
+            closeIosInstallBtn: document.getElementById('closeIosInstallBtn'),
+            okIosInstallBtn: document.getElementById('okIosInstallBtn'),
+
             pocketOverlay: document.getElementById('pocketOverlay'),
             pocketDocTitle: document.getElementById('pocketDocTitle'),
             pocketProgressText: document.getElementById('pocketProgressText'),
@@ -3377,6 +5430,7 @@
         }
 
         async bootstrap() {
+          this.initOfflineAndPwaSupport();
           try {
             await this.storage.init();
             this.prefs = await this.storage.getPreferences();
@@ -3407,6 +5461,70 @@
               `No se pudo inicializar el almacenamiento local: ${err.message || err}`,
               'is-error'
             );
+          }
+        }
+
+        initOfflineAndPwaSupport() {
+          this.syncConnectivityUI();
+          window.addEventListener('online', () => {
+            this.syncConnectivityUI();
+            this.showToast('Conexión restaurada');
+          });
+          window.addEventListener('offline', () => {
+            this.syncConnectivityUI();
+            this.showToast('Sin internet: usando archivo guardado localmente');
+          });
+
+          // Registrar Service Worker para uso 100 % sin internet (local y GitHub Pages)
+          if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+          }
+
+          // Botón de instalación PWA (oculto si ya corre en modo standalone)
+          const isStandalone =
+            (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+            Boolean(navigator.standalone);
+          if (!isStandalone && this.isIosDevice) {
+            this.el.installAppBtn.hidden = false;
+          }
+
+          window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            this.deferredInstallPrompt = event;
+            if (!isStandalone) {
+              this.el.installAppBtn.hidden = false;
+            }
+          });
+
+          window.addEventListener('appinstalled', () => {
+            this.deferredInstallPrompt = null;
+            this.el.installAppBtn.hidden = true;
+            this.showToast('Cantos de Sirena instalada para uso sin internet');
+          });
+        }
+
+        syncConnectivityUI() {
+          const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+          this.el.offlineBanner.hidden = !isOffline;
+        }
+
+        async handleInstallAppClick() {
+          if (this.deferredInstallPrompt) {
+            try {
+              await this.deferredInstallPrompt.prompt();
+              const choice = await this.deferredInstallPrompt.userChoice;
+              if (choice && choice.outcome === 'accepted') {
+                this.deferredInstallPrompt = null;
+                this.el.installAppBtn.hidden = true;
+              }
+            } catch (_err) {
+              // Ignorar cancelación del usuario
+            }
+            return;
+          }
+          if (this.isIosDevice) {
+            this.el.iosInstallModal.hidden = false;
+            this.el.okIosInstallBtn.focus();
           }
         }
 
@@ -3543,8 +5661,12 @@
             this.handlePasteSubmit();
           });
 
-          // Video con servidor Python
+          // Video con servidor Python (enlace o archivo)
+          this.videoSourceMode = 'link';
           this.el.configurePythonBtn.addEventListener('click', () => this.openSettingsModal(true));
+          this.el.videoSourceLinkBtn.addEventListener('click', () => this.setVideoSourceMode('link'));
+          this.el.videoSourceFileBtn.addEventListener('click', () => this.setVideoSourceMode('file'));
+          this.el.videoUrlInput.addEventListener('input', () => this.syncVideoActionButtons());
           this.el.selectVideoBtn.addEventListener('click', () => this.el.videoFileInput.click());
           this.el.videoFileInput.addEventListener('change', (e) => {
             const file = e.target.files && e.target.files[0];
@@ -3569,10 +5691,24 @@
             const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
             if (file) this.handleVideoFilePicked(file);
           });
+          this.el.videoDiarizeCheckbox.addEventListener('change', () => {
+            this.el.videoSpeakerNamesGroup.hidden = !this.el.videoDiarizeCheckbox.checked;
+          });
           this.el.videoForm.addEventListener('submit', (e) => {
             e.preventDefault();
             this.handleVideoTranscribeSubmit();
           });
+          this.el.convertAudioBtn.addEventListener('click', () => this.handleVideoConvertAudio());
+          this.el.downloadConvertedAudioBtn.addEventListener('click', () => this.handleDownloadConvertedAudio());
+          this.el.showTimestampsCheckbox.addEventListener('change', () => {
+            if (!this.convertedTextState) return;
+            this.convertedTextState.includeTimestamps = this.el.showTimestampsCheckbox.checked;
+            this.renderConvertedTextCard();
+          });
+          this.el.addSpeakerBtn.addEventListener('click', () => this.handleAddConvertedSpeaker());
+          this.el.copyConvertedTextBtn.addEventListener('click', () => this.handleCopyConvertedText());
+          this.el.downloadConvertedTextBtn.addEventListener('click', () => this.handleDownloadConvertedText());
+          this.el.saveTextAsNoteBtn.addEventListener('click', () => this.handleSaveConvertedTextAsNote());
           this.el.cancelVideoBtn.addEventListener('click', () => {
             if (this.videoAbortController) {
               this.videoAbortController.abort();
@@ -3598,6 +5734,36 @@
             this.showToast(`Velocidad ajustada a ${nextSpeed}x`);
           });
           this.el.transcriptToggleBtn.addEventListener('click', () => this.toggleTranscript());
+
+          // Guardado completo sin internet del archivo activo
+          this.el.offlinePrepareBtn.addEventListener('click', () => this.handlePrepareOfflineActiveDoc());
+
+          // Notas por minuto y segundo
+          this.el.annotationInput.addEventListener('focus', () => {
+            if (!this.capturedNoteMoment) {
+              this.captureCurrentNoteMoment();
+            }
+          });
+          this.el.annotationTimeBtn.addEventListener('click', () => {
+            this.captureCurrentNoteMoment(true);
+          });
+          this.el.annotationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            this.handleSaveAnnotation();
+          });
+          this.el.copyAnnotationsBtn.addEventListener('click', () => this.handleCopyAnnotations());
+
+          // Instalación PWA / iOS
+          this.el.installAppBtn.addEventListener('click', () => this.handleInstallAppClick());
+          this.el.closeIosInstallBtn.addEventListener('click', () => {
+            this.el.iosInstallModal.hidden = true;
+          });
+          this.el.okIosInstallBtn.addEventListener('click', () => {
+            this.el.iosInstallModal.hidden = true;
+          });
+          this.el.iosInstallModal.addEventListener('click', (e) => {
+            if (e.target === this.el.iosInstallModal) this.el.iosInstallModal.hidden = true;
+          });
 
           // Descarga MP3 (Motor B Neural)
           this.el.downloadChunkMp3Btn.addEventListener('click', () => this.handleDownloadCurrentChunkMp3());
@@ -3648,6 +5814,7 @@
             if (e.key === 'Escape') {
               if (!this.el.settingsModal.hidden) this.closeSettingsModal();
               if (!this.el.deleteConfirmModal.hidden) this.closeDeleteModal();
+              if (!this.el.iosInstallModal.hidden) this.el.iosInstallModal.hidden = true;
             }
           });
         }
@@ -3665,8 +5832,73 @@
           this.hideUploadAlert();
         }
 
+        setVideoSourceMode(mode) {
+          const isLink = mode === 'link';
+          this.videoSourceMode = isLink ? 'link' : 'file';
+          this.el.videoSourceLinkBtn.setAttribute('aria-pressed', String(isLink));
+          this.el.videoSourceFileBtn.setAttribute('aria-pressed', String(!isLink));
+          this.el.videoLinkBox.hidden = !isLink;
+          this.el.videoDropzone.hidden = isLink;
+          this.el.videoAudioFormatGroup.hidden = isLink;
+          this.el.convertAudioBtn.hidden = isLink;
+          this.el.transcribeVideoBtn.textContent = isLink ? 'Convertir enlace a texto' : 'Convertir a texto';
+          this.hideUploadAlert();
+          this.syncVideoActionButtons();
+        }
+
+        syncVideoActionButtons(isBusy = false) {
+          const isLink = this.videoSourceMode === 'link';
+          const hasLink = Boolean(this.el.videoUrlInput && this.el.videoUrlInput.value.trim());
+          const hasFile = Boolean(this.selectedVideoFile);
+          this.el.transcribeVideoBtn.disabled = isBusy || (isLink ? !hasLink : !hasFile);
+          this.el.convertAudioBtn.disabled = isBusy || isLink || !hasFile;
+        }
+
+        setVideoBusyState(isBusy) {
+          this.el.videoSourceLinkBtn.disabled = isBusy;
+          this.el.videoSourceFileBtn.disabled = isBusy;
+          this.el.videoUrlInput.disabled = isBusy;
+          this.el.selectVideoBtn.disabled = isBusy;
+          this.el.videoAudioFormatSelect.disabled = isBusy;
+          this.el.videoLangSelect.disabled = isBusy;
+          this.el.videoDiarizeCheckbox.disabled = isBusy;
+          this.el.videoSpeakerNamesInput.disabled = isBusy;
+          this.el.cancelVideoBtn.hidden = !isBusy;
+          this.syncVideoActionButtons(isBusy);
+        }
+
+        clearConvertedAudio() {
+          if (this.el.convertedAudioPlayer) {
+            this.el.convertedAudioPlayer.pause();
+            this.el.convertedAudioPlayer.removeAttribute('src');
+            this.el.convertedAudioPlayer.load();
+          }
+          if (this.convertedAudio && this.convertedAudio.objectUrl) {
+            URL.revokeObjectURL(this.convertedAudio.objectUrl);
+          }
+          this.convertedAudio = null;
+          if (this.el.convertedAudioCard) {
+            this.el.convertedAudioCard.hidden = true;
+          }
+        }
+
+        clearConvertedText() {
+          this.convertedTextState = null;
+          if (this.el.convertedTextCard) {
+            this.el.convertedTextCard.hidden = true;
+          }
+          if (this.el.speakerChipsList) {
+            this.el.speakerChipsList.textContent = '';
+          }
+          if (this.el.convertedTextDialogue) {
+            this.el.convertedTextDialogue.textContent = '';
+          }
+        }
+
         handleVideoFilePicked(file) {
           this.hideUploadAlert();
+          this.clearConvertedAudio();
+          this.clearConvertedText();
           try {
             VideoTranscriber.validateMediaFile(file);
             this.selectedVideoFile = file;
@@ -3674,6 +5906,7 @@
             this.el.selectedVideoSummary.textContent = `Archivo listo: ${file.name} (${sizeMb} MB)`;
             this.el.selectedVideoSummary.hidden = false;
             this.el.transcribeVideoBtn.disabled = false;
+            this.el.convertAudioBtn.disabled = false;
             if (!this.el.videoTitleInput.value.trim()) {
               this.el.videoTitleInput.value = DocumentProcessor._stripExtension(
                 (file.name || '').replace(/\.[^.]+$/, '')
@@ -3683,14 +5916,115 @@
             this.selectedVideoFile = null;
             this.el.selectedVideoSummary.hidden = true;
             this.el.transcribeVideoBtn.disabled = true;
+            this.el.convertAudioBtn.disabled = true;
             this.showUploadAlert(err.message || 'Archivo de video no compatible.', 'is-warning');
           }
         }
 
-        async handleVideoTranscribeSubmit() {
+        async handleVideoConvertAudio() {
           this.hideUploadAlert();
           if (!this.selectedVideoFile) {
-            this.showUploadAlert('Elige primero un archivo de video o audio para transcribir.', 'is-warning');
+            this.showUploadAlert('Elige primero un archivo de video para convertir a audio.', 'is-warning');
+            return;
+          }
+
+          const selectedFormat = this.el.videoAudioFormatSelect.value || 'mp3';
+          const customTitle = this.el.videoTitleInput.value.trim();
+          const controller = new AbortController();
+          this.videoAbortController = controller;
+          this.setVideoBusyState(true);
+
+          if (selectedFormat === 'wav-local') {
+            this.showUploadAlert(
+              `Extrayendo audio WAV localmente de "${this.selectedVideoFile.name}" en tu navegador...`,
+              'is-info'
+            );
+          } else {
+            this.showUploadAlert(
+              `Convirtiendo "${this.selectedVideoFile.name}" a ${selectedFormat.toUpperCase()} en tu servidor Python...`,
+              'is-info'
+            );
+          }
+
+          try {
+            let result;
+            if (selectedFormat === 'wav-local') {
+              result = await VideoAudioConverter.convertLocallyToWav(this.selectedVideoFile, {
+                title: customTitle,
+                signal: controller.signal,
+              });
+            } else {
+              const baseUrl = (this.prefs && this.prefs.pythonTranscriberUrl) || '';
+              const token = (this.prefs && this.prefs.pythonTranscriberToken) || '';
+              result = await VideoAudioConverter.convertViaPython(this.selectedVideoFile, {
+                baseUrl,
+                token,
+                format: selectedFormat,
+                title: customTitle,
+                signal: controller.signal,
+              });
+            }
+
+            this.clearConvertedAudio();
+            const objectUrl = URL.createObjectURL(result.blob);
+            this.convertedAudio = {
+              blob: result.blob,
+              filename: result.filename,
+              format: result.format,
+              mode: result.mode,
+              objectUrl,
+            };
+
+            const sizeMb = (result.blob.size / (1024 * 1024)).toFixed(2);
+            const originLabel = result.mode === 'local' ? '100 % local' : 'Servidor Python';
+            this.el.convertedAudioTitle.textContent = result.filename;
+            this.el.convertedAudioMeta.textContent = `${result.format.toUpperCase()} · ${sizeMb} MB · ${originLabel}`;
+            this.el.convertedAudioPlayer.src = objectUrl;
+            this.el.convertedAudioCard.hidden = false;
+
+            this.showUploadAlert(
+              `Audio listo: "${result.filename}" (${result.format.toUpperCase()}, ${sizeMb} MB). Puedes escucharlo abajo o descargarlo.`,
+              'is-success'
+            );
+            this.showToast(`Audio ${result.format.toUpperCase()} generado`);
+          } catch (err) {
+            if (err && err.name === 'AbortError') {
+              this.showUploadAlert('Conversión a audio cancelada.', 'is-warning');
+            } else if (err && err.isNetworkError) {
+              this.showUploadAlert(
+                `${err.message} También puedes elegir "WAV — 100 % local sin servidor" para convertir directamente en el navegador.`,
+                'is-error'
+              );
+            } else {
+              this.showUploadAlert(err.message || 'No se pudo convertir el video a audio.', 'is-error');
+            }
+          } finally {
+            this.videoAbortController = null;
+            this.setVideoBusyState(false);
+          }
+        }
+
+        handleDownloadConvertedAudio() {
+          if (!this.convertedAudio || !this.convertedAudio.blob) return;
+          this.triggerBlobDownload(this.convertedAudio.blob, this.convertedAudio.filename);
+          this.showToast(`Descargando ${this.convertedAudio.filename}`);
+        }
+
+        async handleVideoTranscribeSubmit() {
+          this.hideUploadAlert();
+          const isLinkMode = this.videoSourceMode === 'link';
+          const rawUrl = this.el.videoUrlInput.value.trim();
+
+          if (isLinkMode) {
+            try {
+              VideoTranscriber.validateVideoLink(rawUrl);
+            } catch (err) {
+              this.showUploadAlert(err.message || 'Pega un enlace válido.', 'is-warning');
+              this.el.videoUrlInput.focus();
+              return;
+            }
+          } else if (!this.selectedVideoFile) {
+            this.showUploadAlert('Elige primero un archivo de video o audio para convertir a texto.', 'is-warning');
             return;
           }
 
@@ -3698,47 +6032,306 @@
           const token = (this.prefs && this.prefs.pythonTranscriberToken) || '';
           const language = this.el.videoLangSelect.value || 'es';
           const customTitle = this.el.videoTitleInput.value.trim();
+          const differentiateSpeakers = Boolean(this.el.videoDiarizeCheckbox.checked);
+          const speakerNamesRaw = differentiateSpeakers ? this.el.videoSpeakerNamesInput.value.trim() : '';
 
           const controller = new AbortController();
           this.videoAbortController = controller;
-          this.el.transcribeVideoBtn.disabled = true;
-          this.el.selectVideoBtn.disabled = true;
-          this.el.cancelVideoBtn.hidden = false;
+          this.setVideoBusyState(true);
           this.showUploadAlert(
-            `Subiendo y transcribiendo "${this.selectedVideoFile.name}" en tu servidor Python...`,
+            isLinkMode
+              ? 'Obteniendo texto con voces diferenciadas desde el enlace en tu servidor Python...'
+              : `Convirtiendo "${this.selectedVideoFile.name}" a texto en tu servidor Python...`,
             'is-info'
           );
 
           try {
-            const result = await VideoTranscriber.transcribe(this.selectedVideoFile, {
-              baseUrl,
-              token,
-              language,
-              signal: controller.signal,
+            const result = isLinkMode
+              ? await VideoTranscriber.transcribeUrl(rawUrl, {
+                  baseUrl,
+                  token,
+                  language,
+                  diarize: differentiateSpeakers,
+                  speakerNames: speakerNamesRaw,
+                  signal: controller.signal,
+                })
+              : await VideoTranscriber.transcribe(this.selectedVideoFile, {
+                  baseUrl,
+                  token,
+                  language,
+                  diarize: differentiateSpeakers,
+                  speakerNames: speakerNamesRaw,
+                  signal: controller.signal,
+                });
+
+            this.convertedTextState = TranscriptFormatter.normalizeTranscriptResult(result, {
+              customTitle,
+              customNamesRaw: speakerNamesRaw,
+              differentiateSpeakers,
             });
-            const docPayload = DocumentProcessor.processTranscribedVideo(
-              result.text,
-              customTitle || result.title
-            );
-            await this.addAndActivateDocument(docPayload);
-            this.selectedVideoFile = null;
-            this.el.selectedVideoSummary.hidden = true;
-            this.el.videoTitleInput.value = '';
+            this.el.showTimestampsCheckbox.checked = false;
+            this.renderConvertedTextCard();
+            this.el.convertedTextCard.hidden = false;
+
+            const formatted = TranscriptFormatter.formatAsText(this.convertedTextState);
+            const wordCount = DocumentProcessor.countWords(formatted);
+            const speakerCount = this.convertedTextState.speakers.length;
             this.showUploadAlert(
-              `Video transcrito: "${docPayload.title}" (${docPayload.wordCount} palabras · ${docPayload.chunks.length} fragmentos).`,
+              differentiateSpeakers
+                ? `Texto listo con ${speakerCount} ${speakerCount === 1 ? 'persona' : 'personas'} diferenciadas (${wordCount} palabras). Edita los nombres o pulsa "Escuchar como nota de voz" para oírlas con voces distintas.`
+                : `Texto listo (${wordCount} palabras). Puedes copiarlo, descargar .txt o escucharlo como nota de voz.`,
               'is-success'
             );
+            this.showToast(isLinkMode ? 'Enlace convertido a texto' : 'Video convertido a texto');
           } catch (err) {
             if (err && err.name === 'AbortError') {
-              this.showUploadAlert('Transcripción cancelada.', 'is-warning');
+              this.showUploadAlert('Conversión a texto cancelada.', 'is-warning');
             } else {
-              this.showUploadAlert(err.message || 'No se pudo transcribir el video.', 'is-error');
+              this.showUploadAlert(err.message || 'No se pudo convertir el contenido a texto.', 'is-error');
             }
           } finally {
             this.videoAbortController = null;
-            this.el.selectVideoBtn.disabled = false;
-            this.el.cancelVideoBtn.hidden = true;
-            this.el.transcribeVideoBtn.disabled = !this.selectedVideoFile;
+            this.setVideoBusyState(false);
+          }
+        }
+
+        renderConvertedTextCard() {
+          const state = this.convertedTextState;
+          if (!state) return;
+
+          const formattedText = TranscriptFormatter.formatAsText(state);
+          const wordCount = DocumentProcessor.countWords(formattedText);
+          this.el.convertedTextTitle.textContent = state.title;
+          this.el.convertedTextMeta.textContent = state.differentiateSpeakers
+            ? `${state.speakers.length} ${state.speakers.length === 1 ? 'persona' : 'personas'} · ${wordCount} palabras`
+            : `${wordCount} palabras`;
+
+          // Barra de edición de nombres (solo visible si se diferencian personas)
+          this.el.speakerEditorBar.hidden = !state.differentiateSpeakers;
+          if (state.differentiateSpeakers) {
+            this.renderSpeakerChips();
+          }
+
+          this.renderDialogueTurns();
+        }
+
+        renderSpeakerChips() {
+          const state = this.convertedTextState;
+          if (!state) return;
+          const container = this.el.speakerChipsList;
+          container.textContent = '';
+
+          state.speakers.forEach((speaker, idx) => {
+            const chip = document.createElement('div');
+            chip.className = 'speaker-chip-item';
+
+            const dot = document.createElement('span');
+            dot.className = 'speaker-dot';
+            dot.style.backgroundColor = speaker.color;
+            dot.setAttribute('aria-hidden', 'true');
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'speaker-name-input';
+            input.value = speaker.name;
+            input.maxLength = 40;
+            input.dataset.speakerId = speaker.id;
+            input.setAttribute('aria-label', `Nombre de la persona ${idx + 1}`);
+            input.placeholder = `Persona ${idx + 1}`;
+
+            const isFemale = speaker.gender === 'female';
+            const genderBtn = document.createElement('button');
+            genderBtn.type = 'button';
+            genderBtn.className = `speaker-gender-btn${isFemale ? ' is-female' : ''}`;
+            genderBtn.dataset.speakerGender = isFemale ? 'female' : 'male';
+            genderBtn.textContent = isFemale ? 'Mujer' : 'Hombre';
+            genderBtn.title = 'Toca para alternar entre voz de Hombre y voz de Mujer';
+            genderBtn.setAttribute(
+              'aria-label',
+              `Voz de ${speaker.name || `persona ${idx + 1}`}: ${isFemale ? 'Mujer' : 'Hombre'}. Pulsa para cambiar.`
+            );
+
+            input.addEventListener('input', (e) => {
+              state.speakers = TranscriptFormatter.renameSpeaker(state.speakers, speaker.id, e.target.value);
+              const updated = state.speakers.find((s) => s.id === speaker.id);
+              const nowFemale = updated && updated.gender === 'female';
+              genderBtn.className = `speaker-gender-btn${nowFemale ? ' is-female' : ''}`;
+              genderBtn.dataset.speakerGender = nowFemale ? 'female' : 'male';
+              genderBtn.textContent = nowFemale ? 'Mujer' : 'Hombre';
+              genderBtn.setAttribute(
+                'aria-label',
+                `Voz de ${(updated && updated.name) || `persona ${idx + 1}`}: ${nowFemale ? 'Mujer' : 'Hombre'}. Pulsa para cambiar.`
+              );
+              this.renderDialogueTurns();
+            });
+
+            genderBtn.addEventListener('click', () => {
+              state.speakers = TranscriptFormatter.toggleSpeakerGender(state.speakers, speaker.id);
+              this.renderSpeakerChips();
+              this.renderDialogueTurns();
+            });
+
+            chip.appendChild(dot);
+            chip.appendChild(input);
+            chip.appendChild(genderBtn);
+            container.appendChild(chip);
+          });
+
+          this.el.addSpeakerBtn.disabled = state.speakers.length >= TranscriptFormatter.MAX_SPEAKERS;
+        }
+
+        renderDialogueTurns() {
+          const state = this.convertedTextState;
+          if (!state) return;
+          const container = this.el.convertedTextDialogue;
+          container.textContent = '';
+
+          const speakerById = new Map(state.speakers.map((sp, idx) => [sp.id, { ...sp, index: idx }]));
+          const turns = state.differentiateSpeakers
+            ? TranscriptFormatter.mergeAdjacentTurns(state.segments)
+            : state.segments.map((seg, idx) => ({
+                speakerId: seg.speakerId,
+                start: seg.start,
+                end: seg.end,
+                text: seg.text,
+                segmentIndices: [idx],
+              }));
+
+          turns.forEach((turn) => {
+            const sp = speakerById.get(turn.speakerId) || {
+              id: turn.speakerId,
+              name: 'Hablante',
+              color: TranscriptFormatter.getSpeakerColor(0),
+              index: 0,
+            };
+            const displayName = (sp.name || '').trim() || `Hablante ${sp.index + 1}`;
+
+            const item = document.createElement('article');
+            item.className = 'dialogue-turn';
+            item.setAttribute('role', 'listitem');
+            item.style.setProperty('--speaker-color', sp.color);
+
+            if (state.differentiateSpeakers || state.includeTimestamps) {
+              const head = document.createElement('div');
+              head.className = 'dialogue-turn-head';
+
+              if (state.differentiateSpeakers) {
+                const spBtn = document.createElement('button');
+                spBtn.type = 'button';
+                spBtn.className = 'dialogue-speaker-btn';
+                spBtn.title = 'Toca para reasignar este párrafo a otra persona';
+                spBtn.setAttribute('aria-label', `Cambiar persona asignada: ${displayName}`);
+
+                const dot = document.createElement('span');
+                dot.className = 'speaker-dot';
+                dot.style.backgroundColor = sp.color;
+                dot.setAttribute('aria-hidden', 'true');
+
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = displayName;
+
+                spBtn.appendChild(dot);
+                spBtn.appendChild(nameSpan);
+                spBtn.addEventListener('click', () => {
+                  if (state.speakers.length < 2) {
+                    this.showToast('Agrega otra persona con "+ Persona" para reasignar');
+                    return;
+                  }
+                  state.segments = TranscriptFormatter.cycleTurnSpeaker(
+                    state.segments,
+                    state.speakers,
+                    turn.segmentIndices
+                  );
+                  this.renderDialogueTurns();
+                });
+                head.appendChild(spBtn);
+              }
+
+              if (state.includeTimestamps) {
+                const timeEl = document.createElement('span');
+                timeEl.className = 'dialogue-time tabular-nums';
+                timeEl.textContent = TranscriptFormatter.formatTimestamp(turn.start);
+                head.appendChild(timeEl);
+              }
+
+              item.appendChild(head);
+            }
+
+            const p = document.createElement('p');
+            p.className = 'dialogue-turn-text';
+            p.textContent = turn.text;
+            item.appendChild(p);
+
+            container.appendChild(item);
+          });
+        }
+
+        handleAddConvertedSpeaker() {
+          if (!this.convertedTextState) return;
+          this.convertedTextState.speakers = TranscriptFormatter.addSpeaker(this.convertedTextState.speakers);
+          this.renderConvertedTextCard();
+          const inputs = this.el.speakerChipsList.querySelectorAll('input');
+          if (inputs.length) inputs[inputs.length - 1].focus();
+        }
+
+        async handleCopyConvertedText() {
+          if (!this.convertedTextState) return;
+          const formatted = TranscriptFormatter.formatAsText(this.convertedTextState);
+          if (!formatted) return;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(formatted);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = formatted;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            this.showToast('Texto con nombres copiado al portapapeles');
+          } catch (_err) {
+            this.showUploadAlert('No se pudo copiar automáticamente. Usa "Descargar .txt" para guardar el texto.', 'is-warning');
+          }
+        }
+
+        handleDownloadConvertedText() {
+          if (!this.convertedTextState) return;
+          const formatted = TranscriptFormatter.formatAsText(this.convertedTextState);
+          if (!formatted) return;
+          const stem = VideoAudioConverter.sanitizeFilenameStem(this.convertedTextState.title || 'transcripcion');
+          const blob = new Blob([formatted], { type: 'text/plain;charset=utf-8' });
+          this.triggerBlobDownload(blob, `${stem}-texto.txt`);
+          this.showToast(`Descargando ${stem}-texto.txt`);
+        }
+
+        async handleSaveConvertedTextAsNote() {
+          if (!this.convertedTextState) return;
+          const formatted = TranscriptFormatter.formatAsText(this.convertedTextState);
+          if (!formatted) return;
+          try {
+            const docPayload = DocumentProcessor.processTranscribedVideo(
+              formatted,
+              this.convertedTextState.title
+            );
+            const speakerGenders = {};
+            (this.convertedTextState.speakers || []).forEach((sp) => {
+              const key = String(sp.name || '').trim().toLowerCase();
+              if (key) {
+                speakerGenders[key] = sp.gender === 'female' ? 'female' : 'male';
+              }
+            });
+            docPayload.speakerGenders = speakerGenders;
+            await this.addAndActivateDocument(docPayload);
+            this.showUploadAlert(
+              `Nota de voz guardada: "${docPayload.title}" (${docPayload.wordCount} palabras · ${docPayload.chunks.length} fragmentos).`,
+              'is-success'
+            );
+          } catch (err) {
+            this.showUploadAlert(err.message || 'No se pudo guardar la nota de voz.', 'is-error');
           }
         }
 
@@ -3836,8 +6429,15 @@
           this.el.playerStatusText.textContent = statusMap[status] || 'Listo';
 
           this.el.neuralDownloadBar.hidden = !(hasDoc && engineType === 'neural');
+          this.el.offlinePrepareBar.hidden = !hasDoc;
+          this.el.annotationsSection.hidden = !hasDoc;
           this.el.timeReadout.textContent = `${duration.elapsedFormatted} / ${duration.totalFormatted}`;
           this.el.chunkCounter.textContent = hasDoc ? `${chunkIndex + 1} / ${doc.chunks.length}` : '0 / 0';
+
+          // Mantener sincronizada la marca de minuto:segundo en el compositor cuando el usuario no ha congelado un instante
+          if (hasDoc && !this.capturedNoteMoment) {
+            this.el.annotationTimeBtn.textContent = duration.elapsedFormatted;
+          }
 
           // Actualizar Modo Bolsillo si está abierto
           this.el.pocketDocTitle.textContent = hasDoc ? doc.title : 'Modo Bolsillo activo';
@@ -3852,6 +6452,8 @@
             this.el.waveformBars.classList.remove('is-playing');
             this.waveBarButtons.forEach((btn) => btn.classList.remove('is-played', 'is-current', 'is-neighbor'));
             this.el.transcriptList.textContent = '';
+            this.el.annotationsList.textContent = '';
+            this.capturedNoteMoment = null;
             this.lastRenderedDocId = null;
             return;
           }
@@ -3882,12 +6484,252 @@
 
           if (this.lastRenderedDocId !== doc.id) {
             this.lastRenderedDocId = doc.id;
+            this.capturedNoteMoment = null;
+            this.el.annotationInput.value = '';
+            this.el.annotationTimeBtn.textContent = duration.elapsedFormatted;
+            this.el.annotationHint.textContent =
+              'Al escribir se congela el minuto y segundo exacto. Toca cualquier marca guardada para volver a ese punto.';
             this.refreshWaveformPatternForDoc(doc);
             this.renderTranscriptItems(doc);
+            this.renderAnnotations(doc);
+            this.renderOfflineBar(doc);
             this.renderNotesList();
+          } else {
+            this.renderOfflineBar(doc);
           }
 
           this.highlightActiveTranscriptItem(chunkIndex);
+        }
+
+        captureCurrentNoteMoment(notify = false) {
+          const doc = this.player.activeDoc;
+          if (!doc) return;
+          const stats = this.player.getDurationStats();
+          const chunkIndex = this.player.currentChunkIndex;
+          this.capturedNoteMoment = {
+            chunkIndex,
+            timestampSec: stats.elapsedSec,
+            timestampFormatted: stats.elapsedFormatted,
+            chunkSnippet: (doc.chunks && doc.chunks[chunkIndex]) || '',
+          };
+          this.el.annotationTimeBtn.textContent = stats.elapsedFormatted;
+          this.el.annotationHint.textContent =
+            `Instante capturado: ${stats.elapsedFormatted} (fragmento ${chunkIndex + 1}). Pulsa el reloj si quieres actualizar al segundo actual.`;
+          if (notify) {
+            this.showToast(`Marca actualizada a ${stats.elapsedFormatted}`);
+          }
+        }
+
+        async handleSaveAnnotation() {
+          const doc = this.player.activeDoc;
+          if (!doc) return;
+          const rawText = this.el.annotationInput.value;
+          if (!rawText || !rawText.trim()) {
+            this.el.annotationInput.focus();
+            this.showToast('Escribe una nota antes de guardar');
+            return;
+          }
+
+          const moment = this.capturedNoteMoment || (() => {
+            const stats = this.player.getDurationStats();
+            const chunkIndex = this.player.currentChunkIndex;
+            return {
+              chunkIndex,
+              timestampSec: stats.elapsedSec,
+              chunkSnippet: (doc.chunks && doc.chunks[chunkIndex]) || '',
+            };
+          })();
+
+          try {
+            const note = AnnotationManager.createAnnotation({
+              text: rawText,
+              chunkIndex: moment.chunkIndex,
+              timestampSec: moment.timestampSec,
+              chunkSnippet: moment.chunkSnippet,
+            });
+            const updated = AnnotationManager.addAnnotation(doc.annotations, note);
+            doc.annotations = updated;
+            const listDoc = this.documents.find((d) => d.id === doc.id);
+            if (listDoc) listDoc.annotations = updated;
+
+            await this.storage.updateDocumentAnnotations(doc.id, updated);
+            this.el.annotationInput.value = '';
+            this.capturedNoteMoment = null;
+            const currentStats = this.player.getDurationStats();
+            this.el.annotationTimeBtn.textContent = currentStats.elapsedFormatted;
+            this.el.annotationHint.textContent =
+              'Al escribir se congela el minuto y segundo exacto. Toca cualquier marca guardada para volver a ese punto.';
+            this.renderAnnotations(doc);
+            this.showToast(`Nota guardada en ${note.timestampFormatted}`);
+          } catch (err) {
+            this.showToast(err.message || 'No se pudo guardar la nota');
+          }
+        }
+
+        async handleDeleteAnnotation(annotationId) {
+          const doc = this.player.activeDoc;
+          if (!doc) return;
+          const updated = AnnotationManager.removeAnnotation(doc.annotations, annotationId);
+          doc.annotations = updated;
+          const listDoc = this.documents.find((d) => d.id === doc.id);
+          if (listDoc) listDoc.annotations = updated;
+          await this.storage.updateDocumentAnnotations(doc.id, updated);
+          this.renderAnnotations(doc);
+          this.showToast('Nota eliminada');
+        }
+
+        async handleCopyAnnotations() {
+          const doc = this.player.activeDoc;
+          if (!doc || !Array.isArray(doc.annotations) || !doc.annotations.length) return;
+          const formatted = AnnotationManager.formatForExport(doc.title, doc.annotations);
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(formatted);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = formatted;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            this.showToast('Notas con minuto y segundo copiadas');
+          } catch (_err) {
+            this.showToast('No se pudo copiar automáticamente');
+          }
+        }
+
+        renderAnnotations(doc) {
+          const notes = Array.isArray(doc && doc.annotations) ? doc.annotations : [];
+          const count = notes.length;
+          this.el.annotationsCount.textContent = `${count} ${count === 1 ? 'nota' : 'notas'}`;
+          this.el.copyAnnotationsBtn.hidden = count === 0;
+          this.el.annotationsEmpty.hidden = count > 0;
+
+          const list = this.el.annotationsList;
+          list.textContent = '';
+          if (!count) return;
+
+          const frag = document.createDocumentFragment();
+          notes.forEach((note) => {
+            const li = document.createElement('li');
+            li.className = 'annotation-item';
+
+            const jumpBtn = document.createElement('button');
+            jumpBtn.type = 'button';
+            jumpBtn.className = 'annotation-jump-btn tabular-nums';
+            jumpBtn.textContent = note.timestampFormatted || AnnotationManager.formatTimestamp(note.timestampSec);
+            jumpBtn.title = `Saltar al minuto ${jumpBtn.textContent}`;
+            jumpBtn.setAttribute('aria-label', `Ir al minuto ${jumpBtn.textContent} del archivo`);
+            jumpBtn.addEventListener('click', () => {
+              this.clearPlayerAlert();
+              this.player.seekToChunk(note.chunkIndex, true);
+              this.showToast(`Saltando a ${jumpBtn.textContent}`);
+            });
+
+            const body = document.createElement('div');
+            body.className = 'annotation-body';
+
+            const textEl = document.createElement('p');
+            textEl.className = 'annotation-text';
+            textEl.textContent = note.text;
+            body.appendChild(textEl);
+
+            if (note.chunkSnippet) {
+              const snippetEl = document.createElement('p');
+              snippetEl.className = 'annotation-snippet';
+              snippetEl.textContent = `“${note.chunkSnippet}”`;
+              body.appendChild(snippetEl);
+            }
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'annotation-delete-btn';
+            delBtn.setAttribute('aria-label', `Eliminar nota del minuto ${jumpBtn.textContent}`);
+            delBtn.innerHTML =
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+            delBtn.addEventListener('click', () => this.handleDeleteAnnotation(note.id));
+
+            li.appendChild(jumpBtn);
+            li.appendChild(body);
+            li.appendChild(delBtn);
+            frag.appendChild(li);
+          });
+
+          list.appendChild(frag);
+        }
+
+        renderOfflineBar(doc) {
+          if (!doc || this.isPreparingOffline) return;
+          const isNeural = this.player.engineType === 'neural';
+          const totalChunks = (doc.chunks || []).length;
+          const neuralFullyCached = !isNeural || (Number(doc.offlineAudioCount) || 0) >= totalChunks;
+          const isReady = Boolean(doc.offlineReady) && neuralFullyCached;
+
+          this.el.offlinePrepareBar.classList.toggle('is-ready', isReady);
+          this.el.offlinePrepareBtn.classList.toggle('is-ready', isReady);
+          this.el.offlinePrepareBtn.disabled = false;
+
+          if (isReady) {
+            this.el.offlinePrepareTitle.textContent = 'Archivo completo guardado sin internet';
+            this.el.offlinePrepareSub.textContent = isNeural
+              ? `${totalChunks} de ${totalChunks} fragmentos de audio y texto listos en tu dispositivo sin conexión.`
+              : `${totalChunks} fragmentos completos y tus notas guardados en el dispositivo para escuchar con Voz Nativa sin internet.`;
+            this.el.offlinePrepareBtnLabel.textContent = 'Listo sin internet';
+          } else {
+            this.el.offlinePrepareTitle.textContent = 'Usar este archivo sin internet';
+            this.el.offlinePrepareSub.textContent = isNeural
+              ? `Descarga los ${totalChunks} fragmentos de audio neural y la app para escuchar aunque pierdas conexión.`
+              : `Deja cargada la app y los ${totalChunks} fragmentos completos de este archivo para escucharlo sin conexión.`;
+            this.el.offlinePrepareBtnLabel.textContent = 'Guardar sin internet';
+          }
+        }
+
+        async handlePrepareOfflineActiveDoc() {
+          const doc = this.player.activeDoc;
+          if (!doc || this.isPreparingOffline) return;
+
+          this.isPreparingOffline = true;
+          this.el.offlinePrepareBtn.disabled = true;
+          this.el.offlinePrepareBtnLabel.textContent = 'Guardando...';
+          this.el.offlinePrepareTitle.textContent = 'Preparando archivo completo sin internet...';
+
+          try {
+            const result = await OfflineCacheManager.prepareDocumentOffline({
+              doc,
+              engineType: this.player.engineType,
+              storage: this.storage,
+              neuralEngine: this.neuralEngine,
+              onProgress: (current, total) => {
+                this.el.offlinePrepareSub.textContent = `Guardando audio del fragmento ${current} de ${total} en este dispositivo...`;
+              },
+            });
+
+            doc.offlineReady = true;
+            doc.offlineSavedAt = Date.now();
+            doc.offlineMode = result.offlineMode;
+            doc.offlineAudioCount = result.cachedAudioChunks;
+
+            const listDoc = this.documents.find((d) => d.id === doc.id);
+            if (listDoc) {
+              listDoc.offlineReady = true;
+              listDoc.offlineSavedAt = doc.offlineSavedAt;
+              listDoc.offlineMode = doc.offlineMode;
+              listDoc.offlineAudioCount = doc.offlineAudioCount;
+            }
+
+            this.isPreparingOffline = false;
+            this.renderOfflineBar(doc);
+            this.renderNotesList();
+            this.showToast(`"${doc.title}" listo completo para usar sin internet`);
+          } catch (err) {
+            this.isPreparingOffline = false;
+            this.renderOfflineBar(doc);
+            this.handlePlaybackError(err, this.player.engineType);
+          }
         }
 
         renderTranscriptItems(doc) {
@@ -4005,7 +6847,17 @@
             const metaLine = document.createElement('div');
             metaLine.className = 'note-meta-line';
             const dateStr = this.formatShortDate(doc.createdAt);
-            metaLine.textContent = `${dateStr} · ${doc.wordCount} palabras · Frag. ${idx + 1}/${totalChunks}`;
+            const noteCount = Array.isArray(doc.annotations) ? doc.annotations.length : 0;
+            const notesPart = noteCount > 0 ? ` · ${noteCount} ${noteCount === 1 ? 'apunte' : 'apuntes'}` : '';
+            metaLine.textContent = `${dateStr} · ${doc.wordCount} palabras · Frag. ${idx + 1}/${totalChunks}${notesPart}`;
+            if (doc.offlineReady) {
+              const sep = document.createTextNode(' · ');
+              const offSpan = document.createElement('span');
+              offSpan.className = 'note-offline-tag';
+              offSpan.textContent = 'Sin internet';
+              metaLine.appendChild(sep);
+              metaLine.appendChild(offSpan);
+            }
 
             const track = document.createElement('div');
             track.className = 'note-progress-track';
@@ -4372,6 +7224,10 @@
       globalScope.__CantosCore = {
         DocumentProcessor,
         VideoTranscriber,
+        VideoAudioConverter,
+        TranscriptFormatter,
+        AnnotationManager,
+        OfflineCacheManager,
         BaseTTSEngine,
         NativeTTSEngine,
         NeuralTTSEngine,

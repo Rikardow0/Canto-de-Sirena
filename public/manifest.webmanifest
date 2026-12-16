@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Cantos de Sirena",
+  "short_name": "CantosVoz",
+  "description": "Escucha documentos Word (.docx), texto plano y transcripciones como notas de voz interactivas, con notas por minuto y uso sin internet.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#120d1d",
+  "theme_color": "#120d1d",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
