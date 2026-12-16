@@ -1,0 +1,6 @@
+{
+  "name": "Cantos de Sirena",
+  "description": "Reproductor web mobile-first sin servidor para escuchar documentos .docx, .txt y texto pegado como notas de voz interactivas con voz nativa o neural.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
