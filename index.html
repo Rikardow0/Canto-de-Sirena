@@ -300,13 +300,19 @@
        ========================================================================= */
     .segmented-tabs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 4px;
       padding: 4px;
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
       margin-bottom: 16px;
+    }
+
+    @media (min-width: 480px) {
+      .segmented-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
 
     .tab-btn {
@@ -2077,6 +2083,150 @@
     }
 
     /* =========================================================================
+       PESTAÑA AUTOMATIZAR (ZAPIER / WEBHOOK AUTOMÁTICO)
+       ========================================================================= */
+    .zapier-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .zapier-intro {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .zapier-flow-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .zapier-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 11, 25, 0.72);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .zapier-step-num {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(0, 102, 255, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zapier-step-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .zapier-step-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .zapier-step-desc {
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    .zapier-box {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(15, 11, 25, 0.72);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .zapier-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .zapier-box-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .zapier-copy-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .zapier-url-code {
+      flex: 1 1 180px;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: #93c5fd;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      word-break: break-all;
+    }
+
+    .zapier-code-box {
+      margin: 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.48;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .zapier-meta-note {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .zapier-sync-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .zapier-sync-actions .primary-btn,
+    .zapier-sync-actions .secondary-btn {
+      flex: 1 1 150px;
+    }
+
+    /* =========================================================================
        ADAPTACIÓN TABLET Y ESCRITORIO (>= 900px)
        ========================================================================= */
     @media (min-width: 640px) {
@@ -2353,6 +2503,9 @@
           <button type="button" id="tabVideoBtn" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelVideo">
             Video
           </button>
+          <button type="button" id="tabZapierBtn" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelZapier">
+            Automatizar
+          </button>
         </div>
 
         <div id="panelUpload" class="tab-panel" role="tabpanel" aria-labelledby="tabUploadBtn">
@@ -2550,6 +2703,91 @@
               <button type="button" id="saveTextAsNoteBtn" class="primary-btn">
                 Escuchar como nota de voz
               </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="panelZapier" class="tab-panel" role="tabpanel" aria-labelledby="tabZapierBtn" hidden>
+          <div class="zapier-stack">
+            <p class="zapier-intro">
+              Reemplaza tus pasos manuales y el envío a tu propio WhatsApp usando la estructura de 3 capas de <strong>Zapier</strong>: cualquier correo, documento o enlace llega solo a tu bandeja de Cantos de Sirena listo para escuchar sin internet.
+            </p>
+
+            <ol class="zapier-flow-steps" aria-label="Estructura de automatización estilo Zapier">
+              <li class="zapier-step-item">
+                <span class="zapier-step-num">1</span>
+                <div class="zapier-step-copy">
+                  <span class="zapier-step-title">Activador (Trigger en Zapier)</span>
+                  <span class="zapier-step-desc">Nuevo correo en Gmail, enlace en Google Sheets/Notion, archivo en Drive o video nuevo en un canal.</span>
+                </div>
+              </li>
+              <li class="zapier-step-item">
+                <span class="zapier-step-num">2</span>
+                <div class="zapier-step-copy">
+                  <span class="zapier-step-title">Filtro y Formato (Opcional)</span>
+                  <span class="zapier-step-desc">Zapier filtra solo lo importante (ej. etiqueta "Escuchar") y limpia el título o enlace.</span>
+                </div>
+              </li>
+              <li class="zapier-step-item">
+                <span class="zapier-step-num">3</span>
+                <div class="zapier-step-copy">
+                  <span class="zapier-step-title">Acción Webhook POST → Cantos de Sirena</span>
+                  <span class="zapier-step-desc">Envía el JSON a tu servidor Python; al abrir esta app se descarga automáticamente a tu dispositivo.</span>
+                </div>
+              </li>
+            </ol>
+
+            <div class="zapier-box">
+              <div class="zapier-box-head">
+                <span class="zapier-box-title">URL del activador (Webhooks by Zapier → POST)</span>
+                <button type="button" id="configureZapierServerBtn" class="secondary-btn">
+                  Cambiar servidor
+                </button>
+              </div>
+              <div class="zapier-copy-row">
+                <code id="zapierWebhookUrlPreview" class="zapier-url-code">http://localhost:8000/webhook/zapier</code>
+                <button type="button" id="copyZapierUrlBtn" class="secondary-btn">
+                  Copiar URL
+                </button>
+              </div>
+              <p id="zapierAuthHint" class="zapier-meta-note">
+                Cabecera recomendada en Zapier: X-Webhook-Secret (o Authorization: Bearer) con tu TRANSCRIBER_TOKEN.
+              </p>
+            </div>
+
+            <div class="zapier-box">
+              <div class="zapier-box-head">
+                <label for="zapierTemplateSelect" class="zapier-box-title">Plantilla JSON para Zapier</label>
+                <button type="button" id="copyZapierPayloadBtn" class="secondary-btn">
+                  Copiar JSON
+                </button>
+              </div>
+              <select id="zapierTemplateSelect" class="select-input" aria-label="Tipo de plantilla JSON para Zapier">
+                <option value="text">Texto, correo, artículo o documento</option>
+                <option value="url">Enlace de YouTube o audio público (con voces)</option>
+              </select>
+              <pre id="zapierPayloadPreview" class="zapier-code-box"></pre>
+            </div>
+
+            <div class="zapier-box">
+              <div class="zapier-box-head">
+                <span class="zapier-box-title">Bandeja automática en este dispositivo</span>
+              </div>
+              <label class="checkbox-row" for="autoSyncInboxCheckbox">
+                <input type="checkbox" id="autoSyncInboxCheckbox" checked />
+                <span>Recibir automáticamente al abrir la app y cada 30 s</span>
+              </label>
+              <p id="zapierSyncMeta" class="zapier-meta-note">
+                Activador listo: cuando llegue algo por Zapier, se guardará solo en tus notas listas sin internet.
+              </p>
+              <div class="zapier-sync-actions">
+                <button type="button" id="syncInboxNowBtn" class="primary-btn">
+                  Sincronizar ahora
+                </button>
+                <button type="button" id="testZapierTriggerBtn" class="secondary-btn">
+                  Probar activador
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -5009,6 +5247,166 @@
       };
 
       /* -----------------------------------------------------------------------
+         CAPA 3.9: ACTIVADOR AUTOMÁTICO Y BANDEJA ZAPIER (ZapierInboxClient)
+         ----------------------------------------------------------------------- */
+      const ZapierInboxClient = {
+        buildWebhookUrl(baseUrl) {
+          return `${VideoTranscriber.normalizeBaseUrl(baseUrl)}/webhook/zapier`;
+        },
+
+        buildInboxUrl(baseUrl) {
+          return `${VideoTranscriber.normalizeBaseUrl(baseUrl)}/inbox`;
+        },
+
+        buildHeaders(token = '', includeJson = false) {
+          const headers = {};
+          if (includeJson) headers['Content-Type'] = 'application/json';
+          const trimmed = (token || '').trim();
+          if (trimmed) {
+            headers.Authorization = `Bearer ${trimmed}`;
+            headers['X-Webhook-Secret'] = trimmed;
+          }
+          return headers;
+        },
+
+        buildTemplatePayload(kind = 'text') {
+          if (kind === 'url') {
+            return {
+              title: '{{Titulo opcional desde Zapier}}',
+              url: 'https://www.youtube.com/watch?v=VIDEO_ID',
+              source: 'zapier-youtube',
+              language: 'es',
+              diarize: true,
+              speaker_names: '',
+            };
+          }
+          return {
+            title: '{{Asunto del correo o documento}}',
+            text: '{{Contenido limpio desde Gmail, Drive o Notion}}',
+            source: 'zapier-gmail',
+            language: 'es',
+          };
+        },
+
+        async fetchPendingItems({ baseUrl, token = '', fetchImpl = fetch, signal } = {}) {
+          const endpoint = this.buildInboxUrl(baseUrl);
+          let response;
+          try {
+            response = await fetchImpl(endpoint, {
+              method: 'GET',
+              headers: this.buildHeaders(token, false),
+              signal,
+            });
+          } catch (err) {
+            if (err && err.name === 'AbortError') throw err;
+            throw new Error(
+              `No se pudo conectar con ${VideoTranscriber.normalizeBaseUrl(baseUrl)} para revisar tu bandeja automática.`
+            );
+          }
+
+          if (!response.ok) {
+            let detail = `Error HTTP ${response.status} al consultar la bandeja automática.`;
+            try {
+              const errJson = await response.json();
+              if (errJson && errJson.detail) detail = String(errJson.detail);
+            } catch (_ignore) {
+              // Mantener mensaje base
+            }
+            throw new Error(detail);
+          }
+
+          const data = await response.json();
+          const items = Array.isArray(data && data.items) ? data.items : [];
+          return { items, count: items.length };
+        },
+
+        async acknowledgeItem({ baseUrl, token = '', itemId, fetchImpl = fetch } = {}) {
+          const safeId = String(itemId || '').trim();
+          if (!/^[a-zA-Z0-9_-]{4,64}$/.test(safeId)) {
+            throw new Error('Identificador de elemento inválido.');
+          }
+          const endpoint = `${this.buildInboxUrl(baseUrl)}/${encodeURIComponent(safeId)}`;
+          const response = await fetchImpl(endpoint, {
+            method: 'DELETE',
+            headers: this.buildHeaders(token, false),
+          });
+          if (!response.ok && response.status !== 404) {
+            throw new Error(`No se pudo confirmar la sincronización (HTTP ${response.status}).`);
+          }
+          return { deleted: true, id: safeId };
+        },
+
+        async sendWebhook({ baseUrl, token = '', payload, fetchImpl = fetch } = {}) {
+          const endpoint = this.buildWebhookUrl(baseUrl);
+          const response = await fetchImpl(endpoint, {
+            method: 'POST',
+            headers: this.buildHeaders(token, true),
+            body: JSON.stringify(payload || {}),
+          });
+          if (!response.ok) {
+            let detail = `Error HTTP ${response.status} al enviar el activador.`;
+            try {
+              const errJson = await response.json();
+              if (errJson && errJson.detail) detail = String(errJson.detail);
+            } catch (_ignore) {
+              // Mantener mensaje base
+            }
+            throw new Error(detail);
+          }
+          return response.json();
+        },
+
+        convertInboxItemToDocument(item) {
+          if (!item || typeof item.text !== 'string' || !item.text.trim()) {
+            throw new Error('El elemento recibido desde Zapier no contiene texto válido.');
+          }
+          const title = String(item.title || 'Nota automática').trim().slice(0, 120) || 'Nota automática';
+          const doc = DocumentProcessor.buildDocumentPayload(item.text, title, 'zapier');
+
+          const speakerGenders = {};
+          if (Array.isArray(item.speakers)) {
+            item.speakers.forEach((sp) => {
+              const name = String((sp && sp.name) || '').trim();
+              if (!name) return;
+              const gender = sp.gender === 'male' || sp.gender === 'female'
+                ? sp.gender
+                : TranscriptFormatter.inferGenderFromName(name);
+              if (gender) speakerGenders[name.toLowerCase()] = gender;
+            });
+          }
+
+          return {
+            ...doc,
+            externalId: String(item.id || ''),
+            automationSource: String(item.source || 'zapier').trim().slice(0, 48) || 'zapier',
+            speakerGenders,
+            offlineReady: true,
+            offlineSavedAt: Date.now(),
+            offlineMode: 'native',
+          };
+        },
+
+        createLocalSampleItem() {
+          const now = Date.now();
+          return {
+            id: `zap_demo_${now}`,
+            title: 'Automatización Zapier · Resumen diario',
+            source: 'zapier-prueba',
+            language: 'es',
+            speakers: [
+              { id: 'S1', name: 'Rikardo', gender: 'male' },
+              { id: 'S2', name: 'Luna', gender: 'female' },
+            ],
+            text: [
+              'Rikardo: Esta nota llegó de forma automática mediante el activador estilo Zapier sin abrir WhatsApp ni copiar archivos manualmente.',
+              'Luna: Al entrar a Cantos de Sirena, el documento ya queda guardado en tu dispositivo listo para escuchar sin internet y con voces diferenciadas.',
+            ].join('\n\n'),
+            createdAt: now,
+          };
+        },
+      };
+
+      /* -----------------------------------------------------------------------
          CAPA 4: PERSISTENCIA LOCAL EN INDEXEDDB (StorageRepository)
          ----------------------------------------------------------------------- */
       class StorageRepository {
@@ -5208,6 +5606,7 @@
             neuralVoice: 'nova',
             pythonTranscriberUrl: 'http://localhost:8000',
             pythonTranscriberToken: '',
+            autoSyncInbox: true,
             seededSample: false,
           };
 
@@ -5263,6 +5662,8 @@
           this.lastActiveTranscriptIdx = -1;
           this.capturedNoteMoment = null;
           this.isPreparingOffline = false;
+          this.isSyncingInbox = false;
+          this.inboxPollTimer = null;
           this.deferredInstallPrompt = null;
           this.isIosDevice = typeof navigator !== 'undefined' && /iphone|ipad|ipod/i.test(navigator.userAgent || '');
 
@@ -5331,9 +5732,22 @@
             tabUploadBtn: document.getElementById('tabUploadBtn'),
             tabPasteBtn: document.getElementById('tabPasteBtn'),
             tabVideoBtn: document.getElementById('tabVideoBtn'),
+            tabZapierBtn: document.getElementById('tabZapierBtn'),
             panelUpload: document.getElementById('panelUpload'),
             panelPaste: document.getElementById('panelPaste'),
             panelVideo: document.getElementById('panelVideo'),
+            panelZapier: document.getElementById('panelZapier'),
+            configureZapierServerBtn: document.getElementById('configureZapierServerBtn'),
+            zapierWebhookUrlPreview: document.getElementById('zapierWebhookUrlPreview'),
+            copyZapierUrlBtn: document.getElementById('copyZapierUrlBtn'),
+            zapierAuthHint: document.getElementById('zapierAuthHint'),
+            zapierTemplateSelect: document.getElementById('zapierTemplateSelect'),
+            copyZapierPayloadBtn: document.getElementById('copyZapierPayloadBtn'),
+            zapierPayloadPreview: document.getElementById('zapierPayloadPreview'),
+            autoSyncInboxCheckbox: document.getElementById('autoSyncInboxCheckbox'),
+            zapierSyncMeta: document.getElementById('zapierSyncMeta'),
+            syncInboxNowBtn: document.getElementById('syncInboxNowBtn'),
+            testZapierTriggerBtn: document.getElementById('testZapierTriggerBtn'),
             dropzone: document.getElementById('dropzone'),
             fileInput: document.getElementById('fileInput'),
             selectFileBtn: document.getElementById('selectFileBtn'),
@@ -5456,6 +5870,8 @@
             }
 
             await this.populateNativeVoices();
+            this.renderZapierPanelState();
+            this.startAutoSyncLoop();
           } catch (err) {
             this.showUploadAlert(
               `No se pudo inicializar el almacenamiento local: ${err.message || err}`,
@@ -5469,6 +5885,9 @@
           window.addEventListener('online', () => {
             this.syncConnectivityUI();
             this.showToast('Conexión restaurada');
+            if (this.prefs && this.prefs.autoSyncInbox) {
+              this.syncAutomatedInbox({ silent: true });
+            }
           });
           window.addEventListener('offline', () => {
             this.syncConnectivityUI();
@@ -5547,6 +5966,7 @@
         updateVideoEndpointPreview() {
           const url = (this.prefs && this.prefs.pythonTranscriberUrl ? this.prefs.pythonTranscriberUrl : '').trim();
           this.el.videoEndpointPreview.textContent = url || 'Sin configurar (abrir Ajustes)';
+          this.renderZapierPanelState();
         }
 
         async populateNativeVoices() {
@@ -5623,6 +6043,32 @@
           this.el.tabUploadBtn.addEventListener('click', () => this.switchInputTab('upload'));
           this.el.tabPasteBtn.addEventListener('click', () => this.switchInputTab('paste'));
           this.el.tabVideoBtn.addEventListener('click', () => this.switchInputTab('video'));
+          this.el.tabZapierBtn.addEventListener('click', () => this.switchInputTab('zapier'));
+
+          // Automatización Zapier / Bandeja automática
+          this.el.configureZapierServerBtn.addEventListener('click', () => this.openSettingsModal(true));
+          this.el.zapierTemplateSelect.addEventListener('change', () => this.renderZapierTemplatePreview());
+          this.el.copyZapierUrlBtn.addEventListener('click', () => {
+            const urlText = this.el.zapierWebhookUrlPreview.textContent || '';
+            this.copyTextToClipboard(urlText, 'URL del webhook copiada para Zapier');
+          });
+          this.el.copyZapierPayloadBtn.addEventListener('click', () => {
+            const jsonText = this.el.zapierPayloadPreview.textContent || '';
+            this.copyTextToClipboard(jsonText, 'Plantilla JSON copiada para Zapier');
+          });
+          this.el.autoSyncInboxCheckbox.addEventListener('change', async () => {
+            const enabled = Boolean(this.el.autoSyncInboxCheckbox.checked);
+            if (this.prefs) this.prefs.autoSyncInbox = enabled;
+            await this.storage.savePreferences({ autoSyncInbox: enabled }).catch(() => {});
+            this.startAutoSyncLoop();
+            this.showToast(
+              enabled
+                ? 'Activador automático encendido (revisa cada 30 s)'
+                : 'Sincronización automática en pausa'
+            );
+          });
+          this.el.syncInboxNowBtn.addEventListener('click', () => this.syncAutomatedInbox({ silent: false }));
+          this.el.testZapierTriggerBtn.addEventListener('click', () => this.handleTestZapierTrigger());
 
           // Subida de archivos y drag & drop
           this.el.selectFileBtn.addEventListener('click', () => this.el.fileInput.click());
@@ -5823,13 +6269,246 @@
           const isUpload = mode === 'upload';
           const isPaste = mode === 'paste';
           const isVideo = mode === 'video';
+          const isZapier = mode === 'zapier';
           this.el.tabUploadBtn.setAttribute('aria-selected', String(isUpload));
           this.el.tabPasteBtn.setAttribute('aria-selected', String(isPaste));
           this.el.tabVideoBtn.setAttribute('aria-selected', String(isVideo));
+          this.el.tabZapierBtn.setAttribute('aria-selected', String(isZapier));
           this.el.panelUpload.hidden = !isUpload;
           this.el.panelPaste.hidden = !isPaste;
           this.el.panelVideo.hidden = !isVideo;
+          this.el.panelZapier.hidden = !isZapier;
+          if (isZapier) this.renderZapierPanelState();
           this.hideUploadAlert();
+        }
+
+        renderZapierPanelState() {
+          if (!this.el.zapierWebhookUrlPreview) return;
+          const rawUrl = (this.prefs && this.prefs.pythonTranscriberUrl ? this.prefs.pythonTranscriberUrl : 'http://localhost:8000').trim();
+          let webhookUrl = 'http://localhost:8000/webhook/zapier';
+          try {
+            webhookUrl = ZapierInboxClient.buildWebhookUrl(rawUrl || 'http://localhost:8000');
+          } catch (_err) {
+            webhookUrl = 'Configura primero la URL de Python en Ajustes';
+          }
+          this.el.zapierWebhookUrlPreview.textContent = webhookUrl;
+
+          const hasToken = Boolean(this.prefs && this.prefs.pythonTranscriberToken && this.prefs.pythonTranscriberToken.trim());
+          this.el.zapierAuthHint.textContent = hasToken
+            ? 'Token detectado en Ajustes: configura en Zapier la cabecera X-Webhook-Secret con esa misma clave.'
+            : 'Cabecera recomendada en Zapier: X-Webhook-Secret (o Authorization: Bearer) con tu TRANSCRIBER_TOKEN.';
+
+          if (this.prefs) {
+            this.el.autoSyncInboxCheckbox.checked = this.prefs.autoSyncInbox !== false;
+          }
+          this.renderZapierTemplatePreview();
+        }
+
+        renderZapierTemplatePreview() {
+          if (!this.el.zapierPayloadPreview) return;
+          const kind = this.el.zapierTemplateSelect ? this.el.zapierTemplateSelect.value : 'text';
+          const payload = ZapierInboxClient.buildTemplatePayload(kind);
+          this.el.zapierPayloadPreview.textContent = JSON.stringify(payload, null, 2);
+        }
+
+        startAutoSyncLoop() {
+          if (this.inboxPollTimer) {
+            clearInterval(this.inboxPollTimer);
+            this.inboxPollTimer = null;
+          }
+          if (!this.prefs || this.prefs.autoSyncInbox === false) return;
+
+          if (typeof navigator === 'undefined' || navigator.onLine !== false) {
+            this.syncAutomatedInbox({ silent: true });
+          }
+
+          this.inboxPollTimer = setInterval(() => {
+            if (typeof document !== 'undefined' && document.hidden) return;
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+            if (!this.prefs || this.prefs.autoSyncInbox === false) return;
+            this.syncAutomatedInbox({ silent: true });
+          }, 30000);
+        }
+
+        async ingestInboxItems(items, { acknowledgeRemote = false, baseUrl = '', token = '' } = {}) {
+          let importedCount = 0;
+          let latestDoc = null;
+          const existingExternalIds = new Set(
+            this.documents.map((d) => d.externalId).filter(Boolean)
+          );
+
+          for (const item of items) {
+            if (item && item.id && existingExternalIds.has(String(item.id))) {
+              if (acknowledgeRemote && baseUrl) {
+                await ZapierInboxClient.acknowledgeItem({ baseUrl, token, itemId: item.id }).catch(() => {});
+              }
+              continue;
+            }
+            const doc = ZapierInboxClient.convertInboxItemToDocument(item);
+            await this.storage.saveDocument(doc);
+            this.documents = [doc, ...this.documents.filter((d) => d.id !== doc.id)];
+            if (doc.externalId) existingExternalIds.add(doc.externalId);
+            latestDoc = doc;
+            importedCount += 1;
+
+            if (acknowledgeRemote && baseUrl && item && item.id) {
+              await ZapierInboxClient.acknowledgeItem({ baseUrl, token, itemId: item.id }).catch(() => {});
+            }
+          }
+
+          if (importedCount > 0 && latestDoc) {
+            this.renderNotesList();
+            this.player.loadDocument(latestDoc, false);
+          }
+
+          return { importedCount, latestDoc };
+        }
+
+        async syncAutomatedInbox({ silent = false } = {}) {
+          if (this.isSyncingInbox) return;
+          const baseUrl = (this.prefs && this.prefs.pythonTranscriberUrl ? this.prefs.pythonTranscriberUrl : '').trim();
+          const token = (this.prefs && this.prefs.pythonTranscriberToken ? this.prefs.pythonTranscriberToken : '').trim();
+          if (!baseUrl) {
+            if (!silent) {
+              this.showUploadAlert('Configura primero la URL de tu servidor Python en Ajustes.', 'is-error');
+            }
+            return;
+          }
+
+          this.isSyncingInbox = true;
+          if (!silent && this.el.syncInboxNowBtn) {
+            this.el.syncInboxNowBtn.disabled = true;
+            this.el.syncInboxNowBtn.textContent = 'Revisando...';
+          }
+
+          try {
+            const { items } = await ZapierInboxClient.fetchPendingItems({ baseUrl, token });
+            const nowStr = new Date().toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
+
+            if (!items.length) {
+              if (this.el.zapierSyncMeta) {
+                this.el.zapierSyncMeta.textContent = `Última revisión ${nowStr}: sin notas pendientes en Zapier.`;
+              }
+              if (!silent) {
+                this.showUploadAlert('Bandeja al día: no hay notas nuevas esperando desde Zapier.', 'is-info');
+              }
+              return;
+            }
+
+            const { importedCount, latestDoc } = await this.ingestInboxItems(items, {
+              acknowledgeRemote: true,
+              baseUrl,
+              token,
+            });
+
+            if (this.el.zapierSyncMeta) {
+              this.el.zapierSyncMeta.textContent =
+                importedCount > 0
+                  ? `Última sincronización ${nowStr}: ${importedCount} ${importedCount === 1 ? 'nota recibida' : 'notas recibidas'} automáticamente y listas sin internet.`
+                  : `Última revisión ${nowStr}: todo sincronizado.`;
+            }
+
+            if (importedCount > 0 && latestDoc) {
+              this.showToast(
+                importedCount === 1
+                  ? `Llegó automáticamente: "${latestDoc.title}"`
+                  : `Llegaron ${importedCount} notas automáticas desde Zapier`
+              );
+              if (!silent) {
+                this.showUploadAlert(
+                  `Se recibieron ${importedCount} ${importedCount === 1 ? 'nota automática' : 'notas automáticas'} y ya están listas sin internet.`,
+                  'is-success'
+                );
+              }
+            }
+          } catch (err) {
+            if (!silent) {
+              if (this.el.zapierSyncMeta) {
+                this.el.zapierSyncMeta.textContent = 'No se pudo conectar con el servidor Python. Puedes usar "Probar activador" para simular una llegada local.';
+              }
+              this.showUploadAlert(err.message || 'No se pudo sincronizar la bandeja automática.', 'is-error');
+            }
+          } finally {
+            this.isSyncingInbox = false;
+            if (this.el.syncInboxNowBtn) {
+              this.el.syncInboxNowBtn.disabled = false;
+              this.el.syncInboxNowBtn.textContent = 'Sincronizar ahora';
+            }
+          }
+        }
+
+        async handleTestZapierTrigger() {
+          const baseUrl = (this.prefs && this.prefs.pythonTranscriberUrl ? this.prefs.pythonTranscriberUrl : '').trim();
+          const token = (this.prefs && this.prefs.pythonTranscriberToken ? this.prefs.pythonTranscriberToken : '').trim();
+          const sample = ZapierInboxClient.createLocalSampleItem();
+
+          if (this.el.testZapierTriggerBtn) {
+            this.el.testZapierTriggerBtn.disabled = true;
+            this.el.testZapierTriggerBtn.textContent = 'Probando...';
+          }
+
+          try {
+            if (baseUrl && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+              try {
+                await ZapierInboxClient.sendWebhook({
+                  baseUrl,
+                  token,
+                  payload: {
+                    title: sample.title,
+                    text: sample.text,
+                    source: 'zapier-prueba',
+                    language: 'es',
+                  },
+                });
+                await this.syncAutomatedInbox({ silent: false });
+                return;
+              } catch (_remoteErr) {
+                // Si el servidor Python no está encendido aún, ejecutamos simulación local clara
+              }
+            }
+
+            const { latestDoc } = await this.ingestInboxItems([sample], { acknowledgeRemote: false });
+            if (latestDoc) {
+              if (this.el.zapierSyncMeta) {
+                this.el.zapierSyncMeta.textContent =
+                  'Prueba local completada (servidor Python apagado): así llegan tus notas automáticas con voces diferenciadas y listas sin internet.';
+              }
+              this.showUploadAlert(
+                `Simulación local completada: "${latestDoc.title}" se agregó automáticamente a tu reproductor y quedó lista sin internet.`,
+                'is-success'
+              );
+              this.showToast('Activador probado en modo local');
+            }
+          } catch (err) {
+            this.showUploadAlert(err.message || 'No se pudo completar la prueba del activador.', 'is-error');
+          } finally {
+            if (this.el.testZapierTriggerBtn) {
+              this.el.testZapierTriggerBtn.disabled = false;
+              this.el.testZapierTriggerBtn.textContent = 'Probar activador';
+            }
+          }
+        }
+
+        async copyTextToClipboard(text, successMsg) {
+          if (!text) return;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            this.showToast(successMsg);
+          } catch (_err) {
+            this.showToast('No se pudo copiar automáticamente');
+          }
         }
 
         setVideoSourceMode(mode) {
@@ -7228,6 +7907,7 @@
         TranscriptFormatter,
         AnnotationManager,
         OfflineCacheManager,
+        ZapierInboxClient,
         BaseTTSEngine,
         NativeTTSEngine,
         NeuralTTSEngine,

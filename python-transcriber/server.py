@@ -22,9 +22,12 @@ import shutil
 import socket
 import subprocess
 import tempfile
+import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 from pathlib import Path
 from typing import Optional
 
@@ -86,8 +89,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins,
     allow_credentials=False,
-    allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type"],
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-Webhook-Secret"],
 )
 
 _model_instance: Optional[WhisperModel] = None
@@ -118,6 +121,30 @@ def verify_token(authorization: Optional[str] = Header(default=None)) -> None:
         raise HTTPException(
             status_code=403,
             detail="Token de acceso inválido para el servidor de transcripción.",
+        )
+
+
+def verify_webhook_auth(
+    authorization: Optional[str] = Header(default=None),
+    x_webhook_secret: Optional[str] = Header(default=None, alias="X-Webhook-Secret"),
+) -> None:
+    """Valida autenticación para Zapier/bandeja automática vía Bearer o X-Webhook-Secret."""
+    if not TRANSCRIBER_TOKEN:
+        return
+    provided = ""
+    if authorization and authorization.startswith("Bearer "):
+        provided = authorization[len("Bearer ") :].strip()
+    elif x_webhook_secret:
+        provided = x_webhook_secret.strip()
+    else:
+        raise HTTPException(
+            status_code=401,
+            detail="Falta el token (Authorization: Bearer o X-Webhook-Secret) para el activador automático.",
+        )
+    if not hmac.compare_digest(provided, TRANSCRIBER_TOKEN):
+        raise HTTPException(
+            status_code=403,
+            detail="Token de acceso inválido para el activador automático.",
         )
 
 
@@ -1105,39 +1132,43 @@ def _download_public_media_to_temp(raw_url: str) -> tuple[Path, str]:
         )
 
 
-@app.post("/transcribe-url")
-def transcribe_from_url(
-    body: TranscribeUrlRequest,
-    _: None = Depends(verify_token),
+def _process_url_to_transcript(
+    raw_url: str,
+    *,
+    language: str = "es",
+    diarize: bool = True,
+    speaker_names: str = "",
+    num_speakers: int = 0,
 ) -> dict:
-    raw_url = (body.url or "").strip()
-    if not raw_url:
+    """Procesa un enlace de YouTube (subtítulos públicos) o audio/video HTTPS directo sin descargas restringidas."""
+    cleaned_url = (raw_url or "").strip()
+    if not cleaned_url:
         raise HTTPException(status_code=400, detail="Ingresa un enlace válido.")
 
-    lang_code = (body.language or "").strip().lower()
+    lang_code = (language or "").strip().lower()
     if lang_code in ("", "auto"):
         lang_code = None
     elif len(lang_code) > 8 or not lang_code.replace("-", "").isalpha():
         raise HTTPException(status_code=400, detail="Código de idioma inválido.")
 
-    if body.num_speakers < 0 or body.num_speakers > 8:
+    if num_speakers < 0 or num_speakers > 8:
         raise HTTPException(status_code=400, detail="El número de personas debe estar entre 0 y 8.")
 
-    parsed_names = parse_speaker_names(body.speaker_names)
+    parsed_names = parse_speaker_names(speaker_names)
 
     # 1. Enlace de YouTube -> solo subtítulos públicos (sin descargar video ni usar cookies)
-    youtube_id = extract_youtube_video_id(raw_url)
+    youtube_id = extract_youtube_video_id(cleaned_url)
     if youtube_id:
         raw_segments, detected_lang = _fetch_youtube_public_captions(youtube_id, lang_code)
         title = _fetch_youtube_public_title(youtube_id)
         plain_text = " ".join(seg["text"] for seg in raw_segments).strip()
         duration = round(float(raw_segments[-1]["end"]), 1) if raw_segments else 0.0
 
-        if body.diarize:
+        if diarize:
             labeled_segments, speakers_list = assign_speakers_from_captions(
                 raw_segments,
                 parsed_names,
-                num_speakers=body.num_speakers,
+                num_speakers=num_speakers,
             )
             transcript_text = format_diarized_transcript(labeled_segments)
         else:
@@ -1168,7 +1199,7 @@ def transcribe_from_url(
             "language": detected_lang,
             "duration": duration,
             "segmentsCount": len(labeled_segments),
-            "diarized": bool(body.diarize),
+            "diarized": bool(diarize),
             "sourceMode": "youtube-captions",
             "speakers": speakers_list,
             "segments": labeled_segments,
@@ -1177,7 +1208,7 @@ def transcribe_from_url(
     # 2. Enlace directo HTTPS a un archivo de audio/video público
     temp_path: Optional[Path] = None
     try:
-        temp_path, media_title = _download_public_media_to_temp(raw_url)
+        temp_path, media_title = _download_public_media_to_temp(cleaned_url)
         model = get_whisper_model()
         segments, info = model.transcribe(
             str(temp_path),
@@ -1207,13 +1238,13 @@ def transcribe_from_url(
                 detail="No se detectó voz audible en el archivo del enlace.",
             )
 
-        if body.diarize:
+        if diarize:
             pcm_samples = _extract_pcm_16k_mono(temp_path)
             labeled_segments, speakers_list = assign_speakers_to_segments(
                 raw_segments,
                 parsed_names,
                 pcm_samples=pcm_samples,
-                num_speakers=body.num_speakers,
+                num_speakers=num_speakers,
             )
             transcript_text = format_diarized_transcript(labeled_segments)
         else:
@@ -1244,12 +1275,207 @@ def transcribe_from_url(
             "language": getattr(info, "language", lang_code or "es"),
             "duration": round(float(getattr(info, "duration", 0.0) or 0.0), 1),
             "segmentsCount": len(raw_segments),
-            "diarized": bool(body.diarize),
+            "diarized": bool(diarize),
             "sourceMode": "direct-media",
             "speakers": speakers_list,
             "segments": labeled_segments,
         }
     finally:
         _safe_unlink(temp_path)
+
+
+@app.post("/transcribe-url")
+def transcribe_from_url(
+    body: TranscribeUrlRequest,
+    _: None = Depends(verify_token),
+) -> dict:
+    return _process_url_to_transcript(
+        body.url,
+        language=body.language,
+        diarize=body.diarize,
+        speaker_names=body.speaker_names,
+        num_speakers=body.num_speakers,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Activador automático estilo Zapier (Webhook POST + Bandeja automática)
+# ---------------------------------------------------------------------------
+_INBOX_LOCK = threading.Lock()
+MAX_INBOX_ITEMS = 100
+MAX_WEBHOOK_TEXT_CHARS = 250_000
+INBOX_ITEM_ID_RE = re.compile(r"^[a-zA-Z0-9_-]{4,64}$")
+
+
+def _get_inbox_file_path() -> Path:
+    data_dir = Path(__file__).resolve().parent / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    return data_dir / "inbox.json"
+
+
+def _load_inbox_items_locked() -> list[dict]:
+    path = _get_inbox_file_path()
+    if not path.exists():
+        return []
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        return raw if isinstance(raw, list) else []
+    except Exception:
+        return []
+
+
+def _save_inbox_items_locked(items: list[dict]) -> None:
+    path = _get_inbox_file_path()
+    trimmed = items[-MAX_INBOX_ITEMS:]
+    tmp_path = path.with_suffix(".json.tmp")
+    tmp_path.write_text(json.dumps(trimmed, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp_path, path)
+
+
+def _append_inbox_item(item: dict) -> dict:
+    with _INBOX_LOCK:
+        items = _load_inbox_items_locked()
+        items.append(item)
+        _save_inbox_items_locked(items)
+    return item
+
+
+def _list_inbox_items() -> list[dict]:
+    with _INBOX_LOCK:
+        items = _load_inbox_items_locked()
+    return list(reversed(items))
+
+
+def _delete_inbox_item(item_id: str) -> bool:
+    with _INBOX_LOCK:
+        items = _load_inbox_items_locked()
+        filtered = [entry for entry in items if entry.get("id") != item_id]
+        if len(filtered) == len(items):
+            return False
+        _save_inbox_items_locked(filtered)
+        return True
+
+
+class ZapierWebhookRequest(BaseModel):
+    title: str = ""
+    text: str = ""
+    body: str = ""
+    content: str = ""
+    url: str = ""
+    video_url: str = ""
+    source: str = "zapier"
+    language: str = "es"
+    diarize: bool = True
+    speaker_names: str = ""
+    num_speakers: int = 0
+
+
+def _sanitize_short_label(value: str, fallback: str, max_len: int = 120) -> str:
+    cleaned = re.sub(r"[\r\n\t]+", " ", (value or "")).strip()
+    return cleaned[:max_len] if cleaned else fallback
+
+
+@app.post("/webhook/zapier")
+def receive_zapier_webhook(
+    payload: ZapierWebhookRequest,
+    _: None = Depends(verify_webhook_auth),
+) -> dict:
+    """
+    Recibe una acción Webhook POST desde Zapier (o Make/n8n/Shortcuts),
+    procesa enlaces de video/audio o texto directo y los deja listos en la bandeja
+    automática de Cantos de Sirena sin pasar por WhatsApp.
+    """
+    source_name = _sanitize_short_label(payload.source, "zapier", max_len=48)
+    raw_url = (payload.url or payload.video_url or "").strip()
+    raw_text = (payload.text or payload.body or payload.content or "").strip()
+
+    if not raw_url and not raw_text:
+        raise HTTPException(
+            status_code=400,
+            detail="Envía al menos un campo 'text' (o 'body'/'content') o un enlace 'url' / 'video_url'.",
+        )
+
+    if len(raw_text) > MAX_WEBHOOK_TEXT_CHARS:
+        raise HTTPException(
+            status_code=413,
+            detail=f"El texto excede el límite permitido ({MAX_WEBHOOK_TEXT_CHARS} caracteres).",
+        )
+
+    speakers_list: list[dict] = []
+    source_mode = "webhook-text"
+    detected_lang = (payload.language or "es").strip() or "es"
+    resolved_title = _sanitize_short_label(payload.title, "", max_len=120)
+    final_text = raw_text
+
+    if raw_url and not raw_text:
+        transcript = _process_url_to_transcript(
+            raw_url,
+            language=payload.language,
+            diarize=payload.diarize,
+            speaker_names=payload.speaker_names,
+            num_speakers=payload.num_speakers,
+        )
+        final_text = transcript["text"]
+        speakers_list = transcript.get("speakers", [])
+        source_mode = transcript.get("sourceMode", "webhook-url")
+        detected_lang = transcript.get("language", detected_lang)
+        if not resolved_title:
+            resolved_title = _sanitize_short_label(transcript.get("title", ""), "Nota automática", max_len=120)
+    else:
+        if not resolved_title:
+            first_line = final_text.splitlines()[0].strip() if final_text else ""
+            resolved_title = _sanitize_short_label(first_line[:68], f"Nota desde {source_name}", max_len=120)
+
+    word_count = len(re.findall(r"\S+", final_text))
+    item_id = f"zap_{int(time.time() * 1000)}_{uuid.uuid4().hex[:8]}"
+    created_at = int(time.time() * 1000)
+
+    record = {
+        "id": item_id,
+        "title": resolved_title,
+        "text": final_text,
+        "source": source_name,
+        "sourceMode": source_mode,
+        "language": detected_lang,
+        "speakers": speakers_list,
+        "wordCount": word_count,
+        "createdAt": created_at,
+    }
+    _append_inbox_item(record)
+
+    return {
+        "status": "queued",
+        "id": item_id,
+        "title": resolved_title,
+        "source": source_name,
+        "sourceMode": source_mode,
+        "wordCount": word_count,
+        "createdAt": created_at,
+    }
+
+
+@app.get("/inbox")
+def list_automated_inbox(_: None = Depends(verify_webhook_auth)) -> dict:
+    """Devuelve los elementos pendientes enviados por Zapier para sincronizarlos en el celular o PC."""
+    items = _list_inbox_items()
+    return {
+        "items": items,
+        "count": len(items),
+    }
+
+
+@app.delete("/inbox/{item_id}")
+def acknowledge_inbox_item(
+    item_id: str,
+    _: None = Depends(verify_webhook_auth),
+) -> dict:
+    """Elimina de la cola un elemento una vez que Cantos de Sirena lo guardó en IndexedDB."""
+    if not INBOX_ITEM_ID_RE.match(item_id or ""):
+        raise HTTPException(status_code=400, detail="Identificador de elemento inválido.")
+    removed = _delete_inbox_item(item_id)
+    if not removed:
+        raise HTTPException(status_code=404, detail="El elemento ya no existe en la bandeja.")
+    return {"status": "deleted", "id": item_id}
+
 
 

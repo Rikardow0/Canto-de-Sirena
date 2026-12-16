@@ -838,6 +838,116 @@ test('OfflineCacheManager caches complete documents offline (native + neural aud
   assert.equal(markedMeta.get('doc_offline_1').offlineAudioCount, 3);
 });
 
+test('ZapierInboxClient builds webhook/inbox URLs, handles auth headers, syncs inbox items, and marks them offline-ready', async () => {
+  const { ZapierInboxClient } = core;
+
+  assert.equal(
+    ZapierInboxClient.buildWebhookUrl('https://mi-bot.onrender.com///'),
+    'https://mi-bot.onrender.com/webhook/zapier'
+  );
+  assert.equal(
+    ZapierInboxClient.buildInboxUrl('http://localhost:8000/'),
+    'http://localhost:8000/inbox'
+  );
+
+  const textTpl = ZapierInboxClient.buildTemplatePayload('text');
+  assert.ok(textTpl.title && textTpl.text && textTpl.source === 'zapier-gmail');
+  const urlTpl = ZapierInboxClient.buildTemplatePayload('url');
+  assert.ok(urlTpl.url.includes('youtube.com') && urlTpl.diarize === true);
+
+  const calls: Array<{ url: string; method: string; headers: any; body?: string }> = [];
+  const fakeFetch = async (url: string, init: any) => {
+    calls.push({ url, method: init.method, headers: init.headers, body: init.body });
+    if (init.method === 'POST' && url.endsWith('/webhook/zapier')) {
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return { status: 'queued', id: 'zap_9911_abcd' };
+        },
+      };
+    }
+    if (init.method === 'GET' && url.endsWith('/inbox')) {
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return {
+            count: 1,
+            items: [
+              {
+                id: 'zap_9911_abcd',
+                title: 'Correo importante de Zapier',
+                source: 'zapier-gmail',
+                speakers: [
+                  { id: 'S1', name: 'Rikardo', gender: 'male' },
+                  { id: 'S2', name: 'Luna', gender: 'female' },
+                ],
+                text: 'Rikardo: Hola equipo.\n\nLuna: Resumen listo para escuchar.',
+              },
+            ],
+          };
+        },
+      };
+    }
+    if (init.method === 'DELETE' && url.includes('/inbox/zap_9911_abcd')) {
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return { status: 'deleted', id: 'zap_9911_abcd' };
+        },
+      };
+    }
+    return { ok: false, status: 404, async json() { return { detail: 'No encontrado' }; } };
+  };
+
+  const sent = await ZapierInboxClient.sendWebhook({
+    baseUrl: 'http://localhost:8000',
+    token: 'sec-zap-1',
+    payload: { title: 'Test', text: 'Contenido' },
+    fetchImpl: fakeFetch,
+  });
+  assert.equal(sent.status, 'queued');
+  assert.equal(calls[0].headers.Authorization, 'Bearer sec-zap-1');
+  assert.equal(calls[0].headers['X-Webhook-Secret'], 'sec-zap-1');
+
+  const inbox = await ZapierInboxClient.fetchPendingItems({
+    baseUrl: 'http://localhost:8000',
+    token: 'sec-zap-1',
+    fetchImpl: fakeFetch,
+  });
+  assert.equal(inbox.count, 1);
+  assert.equal(inbox.items[0].id, 'zap_9911_abcd');
+
+  const doc = ZapierInboxClient.convertInboxItemToDocument(inbox.items[0]);
+  assert.equal(doc.title, 'Correo importante de Zapier');
+  assert.equal(doc.externalId, 'zap_9911_abcd');
+  assert.equal(doc.automationSource, 'zapier-gmail');
+  assert.equal(doc.offlineReady, true);
+  assert.equal(doc.speakerGenders.rikardo, 'male');
+  assert.equal(doc.speakerGenders.luna, 'female');
+
+  const ack = await ZapierInboxClient.acknowledgeItem({
+    baseUrl: 'http://localhost:8000',
+    token: 'sec-zap-1',
+    itemId: 'zap_9911_abcd',
+    fetchImpl: fakeFetch,
+  });
+  assert.equal(ack.deleted, true);
+
+  await assert.rejects(
+    () =>
+      ZapierInboxClient.acknowledgeItem({
+        baseUrl: 'http://localhost:8000',
+        itemId: '../etc/passwd',
+        fetchImpl: fakeFetch,
+      }),
+    /Identificador de elemento inválido/
+  );
+});
+
+
 
 
 
